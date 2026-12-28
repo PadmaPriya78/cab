@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ocean-950: #082f49;
+  --color-ocean-900: #0b3c5d;
+  --color-ocean-800: #0c4a6e;
+  --color-ocean-700: #0369a1;
+  --color-ocean-600: #0284c7;
+  --color-ocean-100: #e0f2fe;
+  --color-ocean-50: #f0f9ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #dcebf4;
+  }
+
+  body {
+    background: linear-gradient(180deg, #dfeef7 0%, #eef6fb 42%, #dcebf4 100%);
+    color: #0b2540;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+html[lang="ta"] body {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.desktop-canvas {
+  background: linear-gradient(180deg, #dfeef7 0%, #d3e6f2 100%);
+}
+
+.ocean-header {
+  background: linear-gradient(135deg, #082f49 0%, #0b3c5d 55%, #0c4a6e 100%);
+}
+
+.ocean-card {
+  background: #ffffff;
+  border: 1px solid rgba(186, 230, 253, 0.85);
+  box-shadow: 0 14px 40px -16px rgba(11, 60, 93, 0.18);
+}
+
+.ocean-card-soft {
+  background: #f0f7fb;
+  border: 1px solid rgba(186, 230, 253, 0.8);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ocean scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #dfeef7;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(3, 105, 161, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(3, 105, 161, 0.55);
+}
+
+@keyframes screenFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: screenFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
