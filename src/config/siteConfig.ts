@@ -45,6 +45,8 @@ export interface SiteConfig {
   address: string;
   /** Operating hours label */
   hoursLabel: string;
+  /** Admin passcode to unlock live Settings modal (change before production!) */
+  adminPin: string;
   /** Exact fare calculation rules copied from taxikaaran.vercel.app */
   fareRates: FareRatesConfig;
 }
@@ -60,6 +62,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   email: 'kishore.v1663@gmail.com',
   address: 'Gandhipuram Central Bus Stand Area, Coimbatore, Tamil Nadu - 641012',
   hoursLabel: '24×7 Dispatch & Support',
+  // Change this passcode before deploying publicly
+  adminPin: 'abi2026',
   fareRates: {
     sedanRatePerKm: 30,
     localBaseFare: 100,

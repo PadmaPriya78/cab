@@ -1,11 +1,11 @@
 import React from 'react';
 import {
+  Lock,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { BrandMark, type PageView } from './Navbar';
 import { DESTINATIONS_DATA } from '../data/destinationsData';
@@ -155,13 +155,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <button
-              onClick={() => setSettingsOpen(true)}
-              className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-sky-300/30 text-white text-xs font-bold transition-all"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-sky-300" />
-              <span>{t.footer.customizeBtn}</span>
-            </button>
+            <div className="pt-2">
+              <button
+                onClick={() => setSettingsOpen(true)}
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#bae6fd] hover:text-white transition-colors"
+                title="Admin only"
+              >
+                <Lock className="w-3 h-3" />
+                <span>Admin Login</span>
+              </button>
+            </div>
           </div>
         </div>
 

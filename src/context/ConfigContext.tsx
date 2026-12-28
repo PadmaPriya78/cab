@@ -8,7 +8,7 @@ import {
   formatPhoneDisplay,
 } from '../config/siteConfig';
 
-const STORAGE_KEY = 'abi_cars_demo_config_v2';
+const STORAGE_KEY = 'abi_cars_demo_config_v3';
 
 interface ConfigContextValue {
   config: SiteConfig;
@@ -32,9 +32,15 @@ function loadSavedConfig(): SiteConfig {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SITE_CONFIG;
     const parsed = JSON.parse(raw) as Partial<SiteConfig>;
+    const savedDigits = (parsed.phoneDigits || '').replace(/\D/g, '');
+    const safePhoneDigits =
+      savedDigits.length >= 10
+        ? savedDigits
+        : DEFAULT_SITE_CONFIG.phoneDigits;
     return {
       ...DEFAULT_SITE_CONFIG,
       ...parsed,
+      phoneDigits: safePhoneDigits,
       fareRates: {
         ...DEFAULT_SITE_CONFIG.fareRates,
         ...(parsed.fareRates || {}),

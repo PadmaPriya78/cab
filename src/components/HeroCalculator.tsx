@@ -188,7 +188,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-[96px] pb-10 sm:pt-[100px] sm:pb-10 lg:pr-44 overflow-hidden bg-gradient-to-br from-[#06263d] via-[#0b3c5d] to-[#0c4a6e] border-b-4 border-[#0284c7]">
+    <section className="relative min-h-[100svh] flex items-center pt-[96px] pb-10 sm:pt-[100px] sm:pb-10 lg:pr-52 overflow-hidden bg-gradient-to-br from-[#06263d] via-[#0b3c5d] to-[#0c4a6e] border-b-4 border-[#0284c7]">
       {/* Subtle hero background photo deeply masked so ZERO text ever fades */}
       <img
         src="/images/hero-ghats.jpg"

@@ -6,7 +6,6 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useSiteConfig } from '../context/ConfigContext';
@@ -70,7 +69,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     telHref,
     mailtoHref,
     whatsAppHref,
-    setSettingsOpen,
   } = useSiteConfig();
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
@@ -314,16 +312,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="w-full text-left px-4 py-3.5 rounded-xl text-[15px] font-bold text-[#06263d] hover:bg-sky-50/70"
                 >
                   {t.nav.policies}
-                </button>
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setSettingsOpen(true);
-                  }}
-                  className="w-full text-left px-4 py-3.5 rounded-xl text-[15px] font-bold text-slate-700 hover:bg-sky-50/70 flex items-center gap-2"
-                >
-                  <SlidersHorizontal className="w-4 h-4 text-[#0284c7]" />
-                  <span>{t.nav.customize}</span>
                 </button>
               </nav>
             </div>
