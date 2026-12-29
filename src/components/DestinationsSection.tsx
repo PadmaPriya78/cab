@@ -24,8 +24,8 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
   const featured = DESTINATIONS_DATA.slice(0, 4);
 
   return (
-    <section id="destinations" className="py-16 sm:py-22 bg-[#f0f7fb]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="destinations" className="py-12 sm:py-22 bg-[#f0f7fb]">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
@@ -71,7 +71,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                       {dest.isHillStation && (
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0284c7]/95 text-white text-[10px] font-bold backdrop-blur-sm">
                           <Mountain className="w-3 h-3" />
-                          Hill Station
+                          {t.destinations.hillStation}
                         </span>
                       )}
                     </div>

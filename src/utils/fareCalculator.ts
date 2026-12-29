@@ -23,7 +23,7 @@ export interface FareBreakdown {
 }
 
 /**
- * Exact fare calculation formula from taxikaaran.vercel.app:
+ * Standardized fixed-fare calculation engine:
  * - Rate per km (Sedan): ₹30/km
  * - Local / Airport base fare: ₹100
  * - Outstation / Hill Station base fare: ₹300
@@ -31,7 +31,7 @@ export interface FareBreakdown {
  * - Final fare rounded UP to the nearest ₹100
  *   Formula: ceil((effectiveKm * 30 + baseFare + hillCharge) / 100) * 100
  *
- * Verified against all 13 routes on taxikaaran.vercel.app:
+ * Route reference checks:
  * - Ooty (88 km, hill): 88*30 + 300 + 300 = 3240 -> ₹3,300
  * - Isha / Adiyogi (32 km, local): 32*30 + 100 = 1060 -> ₹1,100
  * - Pollachi (45 km, outstation): 45*30 + 300 = 1650 -> ₹1,700

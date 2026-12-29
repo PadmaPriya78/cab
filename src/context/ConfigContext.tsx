@@ -8,11 +8,13 @@ import {
   formatPhoneDisplay,
 } from '../config/siteConfig';
 
-const STORAGE_KEY = 'abi_cars_demo_config_v3';
+const STORAGE_KEY = 'abi_cars_demo_config_v4';
+
+type PersistedSiteConfig = Omit<SiteConfig, 'adminPin'>;
 
 interface ConfigContextValue {
   config: SiteConfig;
-  updateConfig: (partial: Partial<SiteConfig>) => void;
+  updateConfig: (partial: Partial<PersistedSiteConfig>) => void;
   updateFareRates: (partial: Partial<SiteConfig['fareRates']>) => void;
   resetConfig: () => void;
   isCustomized: boolean;
@@ -27,23 +29,33 @@ interface ConfigContextValue {
 
 const ConfigContext = createContext<ConfigContextValue | null>(null);
 
+function stripPin(cfg: SiteConfig): PersistedSiteConfig {
+  const { adminPin: _unused, ...rest } = cfg;
+  return rest;
+}
+
 function loadSavedConfig(): SiteConfig {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SITE_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<SiteConfig>;
-    const savedDigits = (parsed.phoneDigits || '').replace(/\D/g, '');
+    const parsed = JSON.parse(raw) as Partial<PersistedSiteConfig> & {
+      adminPin?: string;
+    };
+    const { adminPin: _ignored, ...safeParsed } = parsed;
+    const savedDigits = (safeParsed.phoneDigits || '').replace(/\D/g, '');
     const safePhoneDigits =
       savedDigits.length >= 10
         ? savedDigits
         : DEFAULT_SITE_CONFIG.phoneDigits;
     return {
       ...DEFAULT_SITE_CONFIG,
-      ...parsed,
+      ...safeParsed,
+      // Always keep passcode sourced from siteConfig.ts, never localStorage
+      adminPin: DEFAULT_SITE_CONFIG.adminPin,
       phoneDigits: safePhoneDigits,
       fareRates: {
         ...DEFAULT_SITE_CONFIG.fareRates,
-        ...(parsed.fareRates || {}),
+        ...(safeParsed.fareRates || {}),
       },
     };
   } catch {
@@ -58,11 +70,15 @@ export const ConfigProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isSettingsOpen, setSettingsOpen] = useState(false);
 
   const isCustomized =
-    JSON.stringify(config) !== JSON.stringify(DEFAULT_SITE_CONFIG);
+    JSON.stringify(stripPin(config)) !==
+    JSON.stringify(stripPin(DEFAULT_SITE_CONFIG));
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(stripPin(config))
+      );
     } catch {
       // ignore storage quota errors
     }
@@ -72,10 +88,11 @@ export const ConfigProvider: React.FC<{ children: React.ReactNode }> = ({
     document.title = `${config.brandName} ${config.brandHighlight} — ${config.tagline}`;
   }, [config.brandName, config.brandHighlight, config.tagline]);
 
-  const updateConfig = (partial: Partial<SiteConfig>) => {
+  const updateConfig = (partial: Partial<PersistedSiteConfig>) => {
     setConfig((prev) => ({
       ...prev,
       ...partial,
+      adminPin: DEFAULT_SITE_CONFIG.adminPin,
       fareRates: partial.fareRates
         ? { ...prev.fareRates, ...partial.fareRates }
         : prev.fareRates,

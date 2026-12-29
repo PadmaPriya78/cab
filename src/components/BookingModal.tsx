@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Mail, MessageCircle, Phone, X } from 'lucide-react';
-import { DESTINATION_OPTIONS, PICKUP_LOCATIONS } from '../data/taxiData';
+import {
+  DESTINATION_OPTIONS,
+  HOURLY_PACKAGES,
+  PICKUP_LOCATIONS,
+} from '../data/taxiData';
 import {
   calculateTripFare,
   formatINR,
@@ -14,6 +18,7 @@ import { useLanguage } from '../context/LanguageContext';
 export interface BookingPrefill {
   from?: string;
   to?: string;
+  destinationLabel?: string;
   vehicleClass?: VehicleClass;
   tripMode?: TripMode;
   category?: TripCategory;
@@ -51,19 +56,36 @@ const tomorrowStr = () => {
   return d.toISOString().split('T')[0];
 };
 
+function useModalEffects(isOpen: boolean, onClose: () => void) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+}
+
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
   prefill,
   onConfirm,
 }) => {
-  const { config, phoneDisplay, telHref, whatsAppHref, mailtoHref } =
+  const { config, isCustomized, phoneDisplay, telHref, whatsAppHref, mailtoHref } =
     useSiteConfig();
   const { t } = useLanguage();
 
   const [tripMode, setTripMode] = useState<TripMode>('oneway');
   const [from, setFrom] = useState(PICKUP_LOCATIONS[0]);
   const [to, setTo] = useState(DESTINATION_OPTIONS[0].label);
+  const [hourlyHours, setHourlyHours] = useState(4);
   const [vehicleClass, setVehicleClass] = useState<VehicleClass>('sedan');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -71,21 +93,30 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [date, setDate] = useState(tomorrowStr);
   const [time, setTime] = useState('08:00');
 
+  useModalEffects(isOpen, onClose);
+
   useEffect(() => {
     if (isOpen) {
       setTripMode(prefill.tripMode || 'oneway');
       setFrom(prefill.from || PICKUP_LOCATIONS[0]);
       setTo(prefill.to || DESTINATION_OPTIONS[0].label);
+      setHourlyHours(prefill.hourlyHours || 4);
       setVehicleClass(prefill.vehicleClass || 'sedan');
       setDate(prefill.date || tomorrowStr());
       setTime(prefill.time || '08:00');
     }
   }, [isOpen, prefill]);
 
-  const matchedDest = useMemo(
-    () => DESTINATION_OPTIONS.find((d) => d.label === to),
-    [to]
-  );
+  const matchedDest = useMemo(() => {
+    const exact = DESTINATION_OPTIONS.find((d) => d.label === to);
+    if (exact) return exact;
+    if (prefill.destinationLabel && to === prefill.to) {
+      return DESTINATION_OPTIONS.find(
+        (d) => d.label === prefill.destinationLabel
+      );
+    }
+    return undefined;
+  }, [to, prefill.destinationLabel, prefill.to]);
 
   const fare = useMemo(() => {
     const dist = matchedDest?.distanceKm || prefill.distanceKm || 88;
@@ -96,40 +127,49 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       vehicle: vehicleClass,
       tripMode,
       rates: config.fareRates,
-      exactSedanOneWayOverride: matchedDest?.exactSedan,
-      exactSuvOneWayOverride: matchedDest?.exactSuv,
-      hourlyHours: prefill.hourlyHours || 4,
+      exactSedanOneWayOverride: isCustomized
+        ? undefined
+        : matchedDest?.exactSedan,
+      exactSuvOneWayOverride: isCustomized ? undefined : matchedDest?.exactSuv,
+      hourlyHours,
     });
-  }, [matchedDest, prefill, vehicleClass, tripMode, config.fareRates]);
+  }, [matchedDest, prefill, vehicleClass, tripMode, config.fareRates, isCustomized, hourlyHours]);
 
   if (!isOpen) return null;
 
-  const displayFare =
+  const isExactPrefill =
+    !isCustomized &&
     prefill.estimatedFare &&
     from === prefill.from &&
     to === prefill.to &&
     vehicleClass === (prefill.vehicleClass || 'sedan') &&
-    tripMode === (prefill.tripMode || 'oneway')
-      ? prefill.estimatedFare
-      : fare.roundedTotal;
+    tripMode === (prefill.tripMode || 'oneway') &&
+    (tripMode !== 'hourly' || hourlyHours === (prefill.hourlyHours || 4));
+
+  const displayFare = isExactPrefill ? prefill.estimatedFare! : fare.roundedTotal;
 
   const vehicleLabel =
     vehicleClass === 'sedan'
       ? 'Executive Sedan (Swift Dzire / Etios)'
       : 'Prime SUV (Ertiga / 6-7 Seater)';
 
+  const finalTo =
+    tripMode === 'hourly'
+      ? `${hourlyHours} Hours / ${hourlyHours * config.fareRates.hourlyFreeKmPerHour} KM City Rental`
+      : to;
+
   const tripTypeLabel =
     tripMode === 'oneway'
       ? 'One-Way'
       : tripMode === 'roundtrip'
       ? 'Round Trip'
-      : `Hourly Rental (${prefill.hourlyHours || 4} Hrs)`;
+      : `Hourly Rental (${hourlyHours} Hrs)`;
 
-  const messageBody = `Hello ${config.brandName} ${config.brandHighlight}! I would like to book a cab:\n\n• Trip Type: ${tripTypeLabel}\n• Pickup: ${from}\n• Drop-off: ${to}\n• Vehicle: ${vehicleLabel}\n• Fixed Fare Estimate: ${formatINR(
+  const messageBody = `Hi ${config.brandName} ${config.brandHighlight} team, I'd like to reserve this ride:\n\n• Trip: ${tripTypeLabel}\n• From: ${from}\n• To: ${finalTo}\n• Car: ${vehicleLabel}\n• Flat Fare Shown: ${formatINR(
     displayFare
-  )}\n• Date & Time: ${date} at ${time}\n• Name: ${
-    name || 'Customer'
-  }\n• Phone: ${phone || 'Not provided'}\n${
+  )}\n• Pickup Time: ${date} at ${time}\n• Name: ${
+    name || 'Traveller'
+  }\n• Mobile: ${phone || 'Will share on call'}\n${
     customerEmail ? `• Email: ${customerEmail}\n` : ''
   }\nPlease confirm cab availability.`;
 
@@ -137,7 +177,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     e.preventDefault();
     onConfirm({
       from,
-      to,
+      to: finalTo,
       tripTypeLabel,
       vehicle: vehicleLabel,
       date,
@@ -151,46 +191,54 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082f49]/65 backdrop-blur-sm">
-      <div className="relative w-full max-w-xl bg-white rounded-[24px] shadow-2xl border border-sky-200 overflow-hidden max-h-[92vh] overflow-y-auto animate-modal-in">
-        <div className="px-6 py-5 ocean-header text-white flex items-center justify-between">
-          <div>
-            <h3 className="text-xl font-extrabold font-display">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#082f49]/65 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${t.booking.titlePrefix} ${config.brandName} ${config.brandHighlight}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-xl bg-white rounded-t-[24px] sm:rounded-[24px] shadow-2xl border border-sky-200 overflow-hidden max-h-[92dvh] overflow-y-auto animate-modal-in">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 ocean-header text-white flex items-center justify-between sticky top-0 z-10">
+          <div className="min-w-0 pr-2">
+            <h3 className="text-lg sm:text-xl font-extrabold font-display truncate">
               {t.booking.titlePrefix} {config.brandName} {config.brandHighlight}
             </h3>
-            <p className="text-xs text-sky-200 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-sky-200 mt-0.5 truncate">
               {t.booking.subtitle} {config.email}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors"
+            className="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3.5 sm:space-y-4">
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#dcebf4]">
             {(
               [
-                { id: 'oneway', label: 'One-Way' },
-                { id: 'roundtrip', label: 'Round Trip' },
-                { id: 'hourly', label: 'Hourly' },
+                { id: 'oneway', label: t.hero.oneWay },
+                { id: 'roundtrip', label: t.hero.roundTrip },
+                { id: 'hourly', label: t.hero.hourly },
               ] as const
-            ).map((t) => (
+            ).map((tab) => (
               <button
-                key={t.id}
+                key={tab.id}
                 type="button"
-                onClick={() => setTripMode(t.id)}
+                onClick={() => setTripMode(tab.id)}
                 className={`py-2 rounded-lg text-xs font-bold transition-all ${
-                  tripMode === t.id
+                  tripMode === tab.id
                     ? 'bg-[#0b3c5d] text-white shadow-sm'
                     : 'text-[#0b3c5d]/80 hover:text-[#0b3c5d]'
                 }`}
               >
-                {t.label}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -215,24 +263,44 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </datalist>
             </div>
 
-            <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                {t.booking.dropoff}
-              </label>
-              <input
-                type="text"
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-                list="dest-suggestions"
-                required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] focus:bg-white text-sm font-semibold text-[#0b2540] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
-              />
-              <datalist id="dest-suggestions">
-                {DESTINATION_OPTIONS.map((d) => (
-                  <option key={d.label} value={d.label} />
-                ))}
-              </datalist>
-            </div>
+            {tripMode === 'hourly' ? (
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  {t.hero.hourlyPkg}
+                </label>
+                <select
+                  value={hourlyHours}
+                  onChange={(e) => setHourlyHours(Number(e.target.value))}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] focus:bg-white text-sm font-semibold text-[#0b2540] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
+                >
+                  {HOURLY_PACKAGES.map((pkg) => (
+                    <option key={pkg.id} value={pkg.hours}>
+                      {pkg.hours} {t.routes.hours} ·{' '}
+                      {pkg.hours * config.fareRates.hourlyFreeKmPerHour} KM
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  {t.booking.dropoff}
+                </label>
+                <input
+                  type="text"
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                  list="dest-suggestions"
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] focus:bg-white text-sm font-semibold text-[#0b2540] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
+                />
+                <datalist id="dest-suggestions">
+                  {DESTINATION_OPTIONS.map((d) => (
+                    <option key={d.label} value={d.label} />
+                  ))}
+                </datalist>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -249,7 +317,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {t.booking.sedanTitle}
               </div>
               <div className="text-[11px] text-slate-600">
-                Dzire / Etios · 4 Seats
+                {t.hero.sedanMeta}
               </div>
             </button>
             <button
@@ -265,7 +333,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {t.booking.suvTitle}
               </div>
               <div className="text-[11px] text-slate-600">
-                Ertiga · 6–7 Seats
+                {t.hero.suvMeta}
               </div>
             </button>
           </div>
@@ -299,39 +367,39 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
-            <div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="min-w-0">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Date
+                {t.booking.date}
               </label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-semibold text-[#0b2540]"
+                className="w-full min-w-0 px-2.5 sm:px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-semibold text-[#0b2540]"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Time
+                {t.booking.time}
               </label>
               <input
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-semibold text-[#0b2540]"
+                className="w-full min-w-0 px-2.5 sm:px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-semibold text-[#0b2540]"
               />
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1 min-w-0">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Email (opt.)
+                {t.booking.emailOpt}
               </label>
               <input
                 type="email"
                 placeholder="you@mail.com"
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs text-[#0b2540]"
+                className="w-full min-w-0 px-3 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs text-[#0b2540]"
               />
             </div>
           </div>
@@ -351,13 +419,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           <div className="text-[11px] text-slate-600 flex items-center justify-between px-1">
-            <span>Need Innova Crysta / Urbania?</span>
+            <span>{t.booking.needLuxury}</span>
             <a
               href={telHref}
               className="font-bold text-[#0369a1] hover:underline inline-flex items-center gap-1 tabular-nums"
             >
               <Phone className="w-3 h-3" />
-              Call {phoneDisplay}
+              {t.hero.callBtn} {phoneDisplay}
             </a>
           </div>
 
@@ -373,7 +441,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </a>
             <a
               href={mailtoHref(
-                `Cab Booking: ${from} to ${to} (${date})`,
+                `Cab Booking: ${from} to ${finalTo} (${date})`,
                 messageBody
               )}
               target="_blank"
@@ -411,17 +479,27 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
     useSiteConfig();
   const { t } = useLanguage();
 
+  useModalEffects(isOpen && Boolean(booking), onClose);
+
   if (!isOpen || !booking) return null;
 
-  const summary = `Hello ${config.brandName} ${config.brandHighlight}! I just submitted a booking request:\n\n• Trip: ${booking.tripTypeLabel}\n• Route: ${booking.from} → ${booking.to}\n• Vehicle: ${booking.vehicle}\n• Fixed Fare Estimate: ${formatINR(
+  const summary = `Hi ${config.brandName} ${config.brandHighlight} team, here is my ride request:\n\n• Trip: ${booking.tripTypeLabel}\n• Route: ${booking.from} → ${booking.to}\n• Car: ${booking.vehicle}\n• Flat Fare Shown: ${formatINR(
     booking.estimatedFare
-  )} (${booking.distanceKm} KM)\n• Date & Time: ${booking.date} at ${booking.time}\n• Name: ${booking.name}\n• Phone: ${booking.phone || 'Will share on call'}\n${
+  )} (${booking.distanceKm} KM)\n• Pickup Time: ${booking.date} at ${booking.time}\n• Name: ${booking.name}\n• Mobile: ${booking.phone || 'Will share on call'}\n${
     booking.email ? `• Email: ${booking.email}\n` : ''
-  }\nPlease confirm driver assignment.`;
+  }\nPlease share driver details once assigned.`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#082f49]/70 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-white rounded-[24px] shadow-2xl border border-sky-200 p-6 sm:p-8 text-center animate-modal-in">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#082f49]/70 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.booking.readyTitle}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-md bg-white rounded-t-[24px] sm:rounded-[24px] shadow-2xl border border-sky-200 p-5 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center max-h-[92dvh] overflow-y-auto animate-modal-in">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-full bg-sky-50 text-[#0b3c5d] hover:bg-sky-100"
@@ -445,23 +523,23 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
         <div className="bg-[#f0f7fb] rounded-2xl border border-sky-200/80 p-4 text-left text-xs space-y-2 mb-5 font-mono">
           <div className="flex justify-between gap-2 pb-2 border-b border-sky-200/60">
-            <span className="text-slate-500">Route</span>
+            <span className="text-slate-500">{t.booking.route}</span>
             <span className="font-bold text-[#0b2540] text-right">
               {booking.from} → {booking.to}
             </span>
           </div>
           <div className="flex justify-between gap-2 pb-2 border-b border-sky-200/60">
-            <span className="text-slate-500">Vehicle</span>
+            <span className="text-slate-500">{t.booking.vehicle}</span>
             <span className="text-[#0b2540] text-right">{booking.vehicle}</span>
           </div>
           <div className="flex justify-between gap-2 pb-2 border-b border-sky-200/60">
-            <span className="text-slate-500">When</span>
+            <span className="text-slate-500">{t.booking.when}</span>
             <span className="text-[#0b2540]">
               {booking.date} · {booking.time}
             </span>
           </div>
           <div className="flex justify-between gap-2 items-center pt-1">
-            <span className="text-slate-500">Fixed Fare</span>
+            <span className="text-slate-500">{t.booking.fixedFare}</span>
             <span className="text-lg font-extrabold text-[#0369a1] tabular-nums">
               {formatINR(booking.estimatedFare)}
             </span>
@@ -469,13 +547,12 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
         </div>
 
         <div className="space-y-2.5">
-          {/* Direct normal phone call */}
           <a
             href={telHref}
             className="w-full py-3 px-4 rounded-xl bg-[#0b3c5d] hover:bg-[#0369a1] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 tabular-nums transition-colors"
           >
             <Phone className="w-4 h-4" />
-            <span>{t.booking.callNow} (+91 {phoneDisplay})</span>
+            <span>{t.booking.callNow} (+{config.countryCode} {phoneDisplay})</span>
           </a>
           <a
             href={mailtoHref(
@@ -486,8 +563,8 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
             rel="noopener noreferrer"
             className="w-full py-3 px-4 rounded-xl bg-[#f0f9ff] hover:bg-[#e0f2fe] border border-sky-200 text-[#0b3c5d] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
           >
-            <Mail className="w-4 h-4 text-[#0284c7]" />
-            <span>{t.booking.emailTo} {config.email}</span>
+            <Mail className="w-4 h-4 text-[#0284c7] shrink-0" />
+            <span className="truncate">{t.booking.emailTo} {config.email}</span>
           </a>
           <a
             href={whatsAppHref(summary)}

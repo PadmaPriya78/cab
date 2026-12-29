@@ -54,14 +54,14 @@ export const FloatingContactBar: React.FC<FloatingContactBarProps> = ({
   return (
     <>
       {/* Mobile sticky bottom action bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 sm:hidden bg-white/95 backdrop-blur-xl border-t border-sky-200 px-3 py-2 shadow-[0_-8px_24px_rgba(6,38,61,0.14)]">
-        <div className="grid grid-cols-4 gap-2">
+      <div className="fixed bottom-0 inset-x-0 z-30 sm:hidden bg-white/95 backdrop-blur-xl border-t border-sky-200 px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(6,38,61,0.14)]">
+        <div className="grid grid-cols-4 gap-1.5">
           <a
             href={telHref}
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#06263d] text-white font-bold text-[11px]"
+            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#06263d] text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
           >
             <Phone className="w-4 h-4" />
-            <span>{t.quick.callShort}</span>
+            <span className="truncate max-w-full px-1">{t.quick.callShort}</span>
           </a>
           <a
             href={whatsAppHref(
@@ -69,25 +69,25 @@ export const FloatingContactBar: React.FC<FloatingContactBarProps> = ({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-emerald-600 text-white font-bold text-[11px]"
+            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-emerald-600 text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
           >
             <WhatsAppLogo className="w-4 h-4" />
-            <span>{t.quick.whatsapp}</span>
+            <span className="truncate max-w-full px-1">{t.quick.whatsapp}</span>
           </a>
           <a
             href={emailLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#f0f9ff] border border-sky-200 text-[#06263d] font-bold text-[11px]"
+            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#f0f9ff] border border-sky-200 text-[#06263d] font-bold text-[10.5px] active:scale-[0.97] transition-transform"
           >
             <GmailLogo className="w-4 h-4" />
-            <span>{t.quick.gmail}</span>
+            <span className="truncate max-w-full px-1">{t.quick.gmail}</span>
           </a>
           <button
             onClick={onOpenBooking}
-            className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl bg-[#0284c7] text-white font-bold text-[11px]"
+            className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl bg-[#0284c7] text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
           >
-            <span>{t.quick.book}</span>
+            <span className="leading-tight">{t.quick.book}</span>
             <span className="text-sky-100 leading-none">{t.quick.cab}</span>
           </button>
         </div>

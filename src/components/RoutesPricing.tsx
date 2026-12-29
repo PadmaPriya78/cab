@@ -66,6 +66,9 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
       exactSedanOneWayOverride: isCustomized
         ? undefined
         : route.exactSedanOverride,
+      exactSuvOneWayOverride: isCustomized
+        ? undefined
+        : route.exactSuvOverride,
     }).roundedTotal;
 
   const tabs: { id: FilterTab; label: string }[] = [
@@ -77,9 +80,9 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
   ];
 
   return (
-    <section id="popular-routes" className="py-16 sm:py-22 bg-[#f0f7fb]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
+    <section id="popular-routes" className="py-12 sm:py-22 bg-[#f0f7fb]">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
               {t.routes.tag}
@@ -115,13 +118,13 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
         </div>
 
         <div className="ocean-card rounded-[24px] overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-sky-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#f8fbfe]">
-            <div className="flex flex-wrap gap-1.5">
+          <div className="p-3.5 sm:p-5 border-b border-sky-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 bg-[#f8fbfe]">
+            <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5 sm:pb-0">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeTab === tab.id
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 whitespace-nowrap ${activeTab === tab.id
                     ? 'bg-[#0b3c5d] text-white shadow-sm'
                     : 'bg-white text-[#0b3c5d] border border-sky-200 hover:bg-sky-50'
                     }`}
@@ -160,14 +163,14 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                   >
                     {pkg.popular && (
                       <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        Most Booked
+                        {t.routes.mostBooked}
                       </span>
                     )}
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b2540]">
                           <Clock className="w-4 h-4 text-[#0284c7]" />
-                          {pkg.hours} Hours
+                          {pkg.hours} {t.routes.hours}
                         </span>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0369a1]">
                           {pkg.hours * config.fareRates.hourlyFreeKmPerHour} KM
@@ -191,7 +194,7 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                       }
                       className="w-full py-2.5 px-4 rounded-xl bg-[#0b3c5d] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider transition-colors"
                     >
-                      Book Package
+                      {t.routes.bookPackage}
                     </button>
                   </div>
                 );
@@ -237,7 +240,7 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                           }
                           className="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-extrabold uppercase tracking-wider"
                         >
-                          Book
+                          {t.routes.book}
                         </button>
                       </div>
                     </div>
@@ -285,7 +288,7 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                                 {route.category === 'hillstation' && (
                                   <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-[#0369a1]">
                                     <Mountain className="w-3 h-3" />
-                                    Hill Station · Ghat Charge Incl.
+                                    {t.routes.hillBadge}
                                   </span>
                                 )}
                               </div>
@@ -314,7 +317,7 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                               }
                               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0b3c5d] hover:bg-[#0284c7] text-white text-xs font-bold uppercase tracking-wider transition-all"
                             >
-                              <span>Book</span>
+                              <span>{t.routes.book}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
                           </td>

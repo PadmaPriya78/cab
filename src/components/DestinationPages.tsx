@@ -18,6 +18,7 @@ import {
 import { FEATURED_DESTINATION_IMAGES } from '../data/taxiData';
 import { formatINR } from '../utils/fareCalculator';
 import { useSiteConfig } from '../context/ConfigContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AllDestinationsPageProps {
   onBack: () => void;
@@ -28,6 +29,7 @@ export const AllDestinationsPage: React.FC<AllDestinationsPageProps> = ({
   onBack,
   onSelectDestination,
 }) => {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
 
   const categories = [
@@ -44,27 +46,27 @@ export const AllDestinationsPage: React.FC<AllDestinationsPageProps> = ({
       : DESTINATIONS_DATA.filter((d) => d.category === filter);
 
   return (
-    <div className="pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-20 sm:pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-bold text-[#0369a1] hover:text-[#0b3c5d] mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          {t.common.backHome}
         </button>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
-              Complete Travel Library
+              Trip Planning Library
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0b2540] mt-1">
-              10 Destination Itineraries &amp; Fares
+              10 Day-Trip Plans &amp; Flat Cab Fares
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">
-              Hour-by-hour plans, scenic stops, recommended hotels, clean
-              restrooms, favorite foods, and guaranteed Sedan &amp; SUV fares.
+              Suggested timings, scenic pull-overs, reliable stays, clean food
+              halts, and exact Sedan &amp; SUV prices from Coimbatore.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -160,45 +162,46 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
   onBookTrip,
 }) => {
   const { phoneDisplay, telHref } = useSiteConfig();
+  const { t } = useLanguage();
   const imgSrc =
     FEATURED_DESTINATION_IMAGES[dest.id] || '/images/dest-ooty.jpg';
 
   return (
-    <div className="pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="pt-20 sm:pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-bold text-[#0369a1] hover:text-[#0b3c5d]"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to All Destinations
+          {t.common.backDestinations}
         </button>
 
         <div className="relative rounded-[24px] overflow-hidden shadow-lg ocean-header text-white">
           <img
             src={imgSrc}
             alt={dest.name}
-            className="w-full h-72 sm:h-96 object-cover opacity-70"
+            className="w-full h-64 sm:h-96 object-cover opacity-70"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#082f49]/95 via-[#082f49]/40 to-transparent" />
-          <div className="absolute bottom-0 inset-x-0 p-6 sm:p-10 space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0284c7] text-white">
-                <MapPin className="w-3.5 h-3.5" />
+          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-10 space-y-2 sm:space-y-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+              <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#0284c7] text-white">
+                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 {dest.distanceFromCbe} from Coimbatore
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-white/15 backdrop-blur-md">
+                <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 {dest.driveTime}
               </span>
               {dest.isHillStation && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600/90">
-                  <Mountain className="w-3.5 h-3.5" />
-                  Hill Station · Ghat Incl.
+                <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-600/90">
+                  <Mountain className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  Hill Route · Ghat Fee Included
                 </span>
               )}
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display">
+            <h1 className="text-2xl sm:text-5xl font-extrabold font-display leading-tight">
               {dest.name}
             </h1>
             <p className="text-sm sm:text-base text-sky-200 font-medium">
@@ -272,7 +275,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
         <div className="ocean-card rounded-[24px] p-6 sm:p-8 space-y-5">
           <h2 className="text-xl font-extrabold font-display text-[#0b2540] flex items-center gap-2">
             <Navigation className="w-5 h-5 text-[#0284c7]" />
-            Recommended Day Itinerary
+            Suggested Day Schedule
           </h2>
           <div className="space-y-4">
             {dest.itinerary.map((stop, idx) => (
@@ -300,7 +303,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           <div className="ocean-card rounded-[24px] p-6 space-y-4">
             <h3 className="text-lg font-extrabold font-display text-[#0b2540] flex items-center gap-2">
               <Mountain className="w-5 h-5 text-[#0284c7]" />
-              On-The-Way Stops
+              Scenic Stops En Route
             </h3>
             <div className="space-y-3">
               {dest.onTheWaySightseeing.map((s) => (
@@ -323,7 +326,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           <div className="ocean-card rounded-[24px] p-6 space-y-4">
             <h3 className="text-lg font-extrabold font-display text-[#0b2540] flex items-center gap-2">
               <Hotel className="w-5 h-5 text-[#0284c7]" />
-              Recommended Stays
+              Great Places to Stay
             </h3>
             <div className="space-y-3">
               {dest.niceHotels.map((h) => (
@@ -351,7 +354,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           <div className="ocean-card rounded-[24px] p-6 space-y-4">
             <h3 className="text-lg font-extrabold font-display text-[#0b2540] flex items-center gap-2">
               <Coffee className="w-5 h-5 text-[#0284c7]" />
-              Clean Restrooms &amp; Stops
+              Clean Tea &amp; Restroom Breaks
             </h3>
             <div className="space-y-3">
               {dest.restRoomsAndStops.map((r) => (
@@ -374,7 +377,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           <div className="ocean-card rounded-[24px] p-6 space-y-4">
             <h3 className="text-lg font-extrabold font-display text-[#0b2540] flex items-center gap-2">
               <Utensils className="w-5 h-5 text-[#0284c7]" />
-              Must-Try Local Foods
+              Local Dishes Worth Trying
             </h3>
             <div className="space-y-3">
               {dest.favoriteFoods.map((f) => (
@@ -398,7 +401,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
         <div className="ocean-header text-white rounded-[24px] p-6 sm:p-8 space-y-3">
           <h3 className="text-lg font-extrabold font-display flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-sky-300" />
-            Local Tips &amp; Safety Notes
+            Good to Know Before You Go
           </h3>
           <ul className="space-y-2 text-sm text-sky-100 list-disc pl-5">
             {dest.cultureAndTips.map((tip, i) => (

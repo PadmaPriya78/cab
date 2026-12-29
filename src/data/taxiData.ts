@@ -51,28 +51,31 @@ export interface PopularRoute {
   id: string;
   from: string;
   to: string;
+  /** Matches DestinationOption.label so BookingModal preserves exact route overrides */
+  destinationLabel: string;
   category: TripCategory;
   distanceKm: number;
   duration: string;
   exactSedanOverride: number;
+  exactSuvOverride?: number;
   fareType: string;
   popular: boolean;
 }
 
 export const POPULAR_ROUTES: PopularRoute[] = [
-  { id: 'r1', from: 'Coimbatore Airport (CJB)', to: 'Ooty (Nilgiris)', category: 'hillstation', distanceKm: 88, duration: '3.0 Hrs', exactSedanOverride: 3300, fareType: 'All Inclusive (Hills & Toll)', popular: true },
-  { id: 'r2', from: 'Coimbatore City', to: 'Isha Yoga Center (Adiyogi)', category: 'local', distanceKm: 32, duration: '1.0 Hr', exactSedanOverride: 1100, fareType: 'All Inclusive (Out of City Charge Incl.)', popular: true },
-  { id: 'r3', from: 'Coimbatore Junction', to: 'Pollachi Town', category: 'outstation', distanceKm: 45, duration: '1.0 Hr', exactSedanOverride: 1700, fareType: 'Fixed One-Way Fare', popular: true },
-  { id: 'r4', from: 'Coimbatore Airport (CJB)', to: 'Valparai Hill Station', category: 'hillstation', distanceKm: 105, duration: '3.5 Hrs', exactSedanOverride: 3800, fareType: 'All Inclusive (Hills & Toll)', popular: true },
-  { id: 'r5', from: 'Coimbatore Airport (CJB)', to: 'Kodaikanal Lake', category: 'hillstation', distanceKm: 175, duration: '4.5 Hrs', exactSedanOverride: 5900, fareType: 'All Inclusive (Hills & Toll)', popular: true },
-  { id: 'r6', from: 'Coimbatore Airport (CJB)', to: 'Gandhipuram / RS Puram', category: 'airport', distanceKm: 12, duration: '25 Min', exactSedanOverride: 500, fareType: 'Fixed Airport Transfer', popular: true },
-  { id: 'r7', from: 'Coimbatore', to: 'Coonoor (Nilgiris)', category: 'hillstation', distanceKm: 70, duration: '2.5 Hrs', exactSedanOverride: 2700, fareType: 'All Inclusive (Hills & Toll)', popular: false },
-  { id: 'r8', from: 'Coimbatore', to: 'Tiruppur', category: 'outstation', distanceKm: 55, duration: '1.2 Hrs', exactSedanOverride: 2000, fareType: 'Fixed One-Way Fare', popular: false },
-  { id: 'r9', from: 'Coimbatore', to: 'Palani Murugan Temple', category: 'outstation', distanceKm: 105, duration: '2.5 Hrs', exactSedanOverride: 3500, fareType: 'Fixed One-Way Fare', popular: false },
-  { id: 'r10', from: 'Coimbatore', to: 'Munnar (Kerala)', category: 'hillstation', distanceKm: 160, duration: '4.5 Hrs', exactSedanOverride: 5400, fareType: 'All Inclusive (Hills & Toll)', popular: false },
-  { id: 'r11', from: 'Coimbatore', to: 'Salem', category: 'outstation', distanceKm: 165, duration: '3.0 Hrs', exactSedanOverride: 5300, fareType: 'Fixed One-Way Fare', popular: false },
-  { id: 'r12', from: 'Coimbatore', to: 'Mysore Palace', category: 'outstation', distanceKm: 200, duration: '5.0 Hrs', exactSedanOverride: 6300, fareType: 'Fixed One-Way Fare', popular: false },
-  { id: 'r13', from: 'Coimbatore', to: 'Bangalore City', category: 'outstation', distanceKm: 365, duration: '6.5 Hrs', exactSedanOverride: 11300, fareType: 'Fixed One-Way Fare', popular: false },
+  { id: 'r1', from: 'Coimbatore Airport (CJB)', to: 'Ooty (Nilgiris)', destinationLabel: 'Ooty / Nilgiris', category: 'hillstation', distanceKm: 88, duration: '3.0 Hrs', exactSedanOverride: 3300, exactSuvOverride: 4500, fareType: 'All-in (Hills & Toll)', popular: true },
+  { id: 'r2', from: 'Coimbatore City', to: 'Isha Yoga Center (Adiyogi)', destinationLabel: 'Isha Yoga Center (Adiyogi)', category: 'local', distanceKm: 32, duration: '1.0 Hr', exactSedanOverride: 1100, exactSuvOverride: 1600, fareType: 'All-in (City Border Incl.)', popular: true },
+  { id: 'r3', from: 'Coimbatore Junction', to: 'Pollachi Town', destinationLabel: 'Pollachi Town', category: 'outstation', distanceKm: 45, duration: '1.0 Hr', exactSedanOverride: 1700, exactSuvOverride: 2400, fareType: 'Fixed One-Way Price', popular: true },
+  { id: 'r4', from: 'Coimbatore Airport (CJB)', to: 'Valparai Hill Station', destinationLabel: 'Valparai Hill Station', category: 'hillstation', distanceKm: 105, duration: '3.5 Hrs', exactSedanOverride: 3800, exactSuvOverride: 5200, fareType: 'All-in (Hills & Toll)', popular: true },
+  { id: 'r5', from: 'Coimbatore Airport (CJB)', to: 'Kodaikanal Lake', destinationLabel: 'Kodaikanal Lake', category: 'hillstation', distanceKm: 175, duration: '4.5 Hrs', exactSedanOverride: 5900, exactSuvOverride: 7800, fareType: 'All-in (Hills & Toll)', popular: true },
+  { id: 'r6', from: 'Coimbatore Airport (CJB)', to: 'Gandhipuram / RS Puram', destinationLabel: 'Gandhipuram / RS Puram (Airport Drop)', category: 'airport', distanceKm: 12, duration: '25 Min', exactSedanOverride: 500, fareType: 'Airport Express Flat Rate', popular: true },
+  { id: 'r7', from: 'Coimbatore', to: 'Coonoor (Nilgiris)', destinationLabel: 'Coonoor / Nilgiris', category: 'hillstation', distanceKm: 70, duration: '2.5 Hrs', exactSedanOverride: 2700, fareType: 'All-in (Hills & Toll)', popular: false },
+  { id: 'r8', from: 'Coimbatore', to: 'Tiruppur', destinationLabel: 'Tiruppur / Garment Hub', category: 'outstation', distanceKm: 55, duration: '1.2 Hrs', exactSedanOverride: 2000, fareType: 'Fixed One-Way Price', popular: false },
+  { id: 'r9', from: 'Coimbatore', to: 'Palani Murugan Temple', destinationLabel: 'Palani Murugan Temple', category: 'outstation', distanceKm: 105, duration: '2.5 Hrs', exactSedanOverride: 3500, exactSuvOverride: 4800, fareType: 'Fixed One-Way Price', popular: false },
+  { id: 'r10', from: 'Coimbatore', to: 'Munnar (Kerala)', destinationLabel: 'Munnar (Kerala)', category: 'hillstation', distanceKm: 160, duration: '4.5 Hrs', exactSedanOverride: 5400, exactSuvOverride: 7200, fareType: 'All-in (Hills & Toll)', popular: false },
+  { id: 'r11', from: 'Coimbatore', to: 'Salem', destinationLabel: 'Salem / Yercaud', category: 'outstation', distanceKm: 165, duration: '3.0 Hrs', exactSedanOverride: 5300, exactSuvOverride: 7000, fareType: 'Fixed One-Way Price', popular: false },
+  { id: 'r12', from: 'Coimbatore', to: 'Mysore Palace', destinationLabel: 'Mysore Palace', category: 'outstation', distanceKm: 200, duration: '5.0 Hrs', exactSedanOverride: 6300, exactSuvOverride: 8500, fareType: 'Fixed One-Way Price', popular: false },
+  { id: 'r13', from: 'Coimbatore', to: 'Bangalore City', destinationLabel: 'Bangalore City', category: 'outstation', distanceKm: 365, duration: '6.5 Hrs', exactSedanOverride: 11300, fareType: 'Fixed One-Way Price', popular: false },
 ];
 
 export interface HourlyPackage {
@@ -85,10 +88,10 @@ export interface HourlyPackage {
 }
 
 export const HOURLY_PACKAGES: HourlyPackage[] = [
-  { id: 'hr-2', hours: 2, freeKm: 20, basePrice: 700, recommendedFor: 'Quick city visits, doctor appointments, or airport pick & drop with short waiting.' },
-  { id: 'hr-4', hours: 4, freeKm: 40, basePrice: 1400, recommendedFor: 'Shopping in RS Puram & Cross Cut Road, or business meetings at TIDEL Park.', popular: true },
-  { id: 'hr-8', hours: 8, freeKm: 80, basePrice: 2800, recommendedFor: 'Full-day city tour covering Marudhamalai Temple & Isha Yoga Center.' },
-  { id: 'hr-12', hours: 12, freeKm: 120, basePrice: 4200, recommendedFor: 'Extended city exploration or industrial site visits to Tiruppur / Pollachi.' },
+  { id: 'hr-2', hours: 2, freeKm: 20, basePrice: 700, recommendedFor: 'Ideal for quick errands, hospital visits, or an airport pickup with a brief wait.' },
+  { id: 'hr-4', hours: 4, freeKm: 40, basePrice: 1400, recommendedFor: 'Great for RS Puram shopping stops, Cross Cut Road, or back-to-back TIDEL Park meetings.', popular: true },
+  { id: 'hr-8', hours: 8, freeKm: 80, basePrice: 2800, recommendedFor: 'Easy full-day outing around Marudhamalai, Perur Temple, and Isha Yoga Center.' },
+  { id: 'hr-12', hours: 12, freeKm: 120, basePrice: 4200, recommendedFor: 'Best for full-day family trips, weddings, or client site visits to Tiruppur or Pollachi.' },
 ];
 
 export interface FleetVehicle {
@@ -111,10 +114,10 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     category: 'Swift Dzire / Toyota Etios',
     seats: 4,
     luggage: 3,
-    tag: 'Most Popular',
+    tag: 'Everyday Favourite',
     rateLabel: '₹30 / km',
-    recommendedFor: 'Comfortable family journeys, airport transfers & smooth highway outstation trips.',
-    features: ['Spacious Boot Space', 'Chilled Air Conditioning', 'Ample Legroom', 'Smooth Highway Ride'],
+    recommendedFor: 'Smooth, quiet rides for solo flyers, couples, and small families heading across town or down the highway.',
+    features: ['Roomy Luggage Trunk', 'Fast-Cooling AC', 'Comfortable Rear Seating', 'Well-Maintained Suspension'],
   },
   {
     id: 'suv',
@@ -122,10 +125,10 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     category: 'Ertiga / Scorpio / 6–7 Seater',
     seats: 6,
     luggage: 4,
-    tag: 'Hill Station Choice',
+    tag: 'Best for Hills',
     rateLabel: '6–7 Seater Comfort',
-    recommendedFor: 'Hill station tours (Ooty / Kodaikanal / Valparai), group trips & mountain roads.',
-    features: ['Comfortable 6–7 Seater', 'Dual AC Climate Control', 'High Ground Clearance', 'Mountain Climbing Power'],
+    recommendedFor: 'Extra legroom and steady uphill pull for Ooty, Kodaikanal, Valparai, and family getaway bags.',
+    features: ['Relaxed 6–7 Seats', 'Rear AC Vents', 'Generous Ground Clearance', 'Confident Ghat Climbing'],
   },
   {
     id: 'crysta_hycross',
@@ -133,10 +136,10 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     category: 'Luxury MPV',
     seats: 7,
     luggage: 5,
-    tag: 'Call for Best Rates',
-    rateLabel: 'Custom Desk Quote',
-    recommendedFor: 'VIP corporate guests, family vacationers & luxury long-distance travel.',
-    features: ['Captain Seat Layout', 'Dual Blowers AC', 'Extra Luggage Capacity', 'Direct Call Priority'],
+    tag: 'Custom Quote',
+    rateLabel: 'Call for Best Price',
+    recommendedFor: 'Executive pickups, multi-day South India tours, and travellers who prefer plush captain seats.',
+    features: ['Plush Captain Chairs', 'Multi-Zone Climate AC', 'Extra Suitcase Space', 'Priority Dispatch Desk'],
     isSpecialFleet: true,
   },
   {
@@ -145,10 +148,10 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     category: 'Executive Minibus',
     seats: 12,
     luggage: 10,
-    tag: 'Group Booking',
-    rateLabel: 'Custom Group Rate',
-    recommendedFor: 'Group tours, office outings, pilgrimage & wedding guest transfers.',
-    features: ['Pushback Recliner Seats', 'High Capacity AC Unit', 'LED Ambient Lighting', 'Custom Group Quotation'],
+    tag: 'Group Travel',
+    rateLabel: 'Group Package Rate',
+    recommendedFor: 'Keep everyone together for corporate offsites, family pilgrimages, and wedding guest shuttles.',
+    features: ['Wide Reclining Seats', 'High-Output Cabin AC', 'Soft Cabin Lighting', 'Tailored Group Quote'],
     isSpecialFleet: true,
   },
 ];
@@ -160,20 +163,20 @@ export interface ServiceStandard {
 
 export const SERVICE_STANDARDS: ServiceStandard[] = [
   {
-    title: 'Guaranteed Fixed Fares',
-    description: 'Every route has a clear, upfront rounded final rate. Zero surge multipliers, zero meter surprises, zero hidden extras.',
+    title: 'Upfront Round-Figure Pricing',
+    description: 'You see the exact fare before you step inside — rounded cleanly to the nearest ₹100 with zero peak-hour spikes.',
   },
   {
-    title: 'Focused Sedan & SUV Fleet',
-    description: 'Well-maintained Swift Dzire / Etios Sedans and 6–7 Seater SUVs. Larger luxury fleets (Innova Crysta, Urbania) on direct call.',
+    title: 'Handpicked Clean Fleet',
+    description: 'Spotless Dzire & Etios sedans for daily runs, Ertiga SUVs for hill roads, plus Innova Crysta & Urbania on a quick call.',
   },
   {
-    title: 'Veteran Hill Station Drivers',
-    description: 'Trained drivers who know every bend of the 36 hairpins to Ooty, 40 hairpins to Valparai, and Western Ghats routes.',
+    title: 'Local Ghat Specialists',
+    description: 'Steady, patient drivers who handle the 36 bends to Ooty and 40 hairpins to Valparai every week without jarring brakes.',
   },
   {
-    title: 'Flexible Hourly City Rentals',
-    description: 'Simple 2, 4, 8, and 12-hour packages with free kilometers included for shopping, meetings, temples, and errands.',
+    title: 'Easy Hourly City Plans',
+    description: 'Book a cab for 2, 4, 8, or 12 hours with included kilometres — perfect for errands, temples, or multiple business stops.',
   },
 ];
 
@@ -184,28 +187,28 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Are your taxi fares fixed or metered?',
-    answer: 'All our fares are 100% fixed upfront using a transparent formula (₹30/km + base fare + ghat charge where applicable, rounded up to the nearest ₹100). What you see is what you pay — with zero surprise meter increments or surge pricing.',
+    question: 'Do I pay a fixed rate or a running meter?',
+    answer: 'Every quote on our site is a flat upfront fare calculated transparently (₹30/km + base fare + ghat charge on hill routes, rounded up to the nearest ₹100). There are no ticking meters or surprise rain/weekend surges.',
   },
   {
-    question: 'Are there any extra charges for hill station trips?',
-    answer: 'No surprises! All hill station routes (Ooty, Coonoor, Valparai, Kodaikanal, Munnar, Yercaud) already include the ₹300 ghat charge in the final displayed fare.',
+    question: 'Is the hill station ghat charge already added?',
+    answer: 'Yes. Routes like Ooty, Coonoor, Valparai, Kodaikanal, and Munnar already include the ₹300 mountain charge right inside the displayed fare so you can plan your budget clearly.',
   },
   {
-    question: 'How do local hourly rentals work in Coimbatore?',
-    answer: 'We offer 2, 4, 8, and 12-hour packages at ₹350/hour with 10 free km per hour included (20, 40, 80, and 120 km). You can keep the cab with you for shopping, temple visits, business meetings, or multiple stops.',
+    question: 'How do hourly rentals work inside Coimbatore?',
+    answer: 'Choose a 2, 4, 8, or 12-hour slot at ₹350/hour with 10 free km per hour (20, 40, 80, or 120 km included). Your driver stays with you across shopping stops, clinic visits, temples, or meetings.',
   },
   {
-    question: 'Which vehicle categories can I book?',
-    answer: 'Online instant fare calculation covers Executive Sedans (Swift Dzire / Toyota Etios) and Prime SUVs (Ertiga / Scorpio 6–7 Seaters). For Toyota Innova Crysta, Hycross, or Force Urbania Tempo Travellers, call us directly for best custom rates.',
+    question: 'What cars can I book right away?',
+    answer: 'Our instant calculator prices Executive Sedans (Swift Dzire / Toyota Etios) and Prime SUVs (Ertiga / Scorpio 6–7 seaters). Need an Innova Crysta, Hycross, or Force Urbania? Give us a call and we will share a tailored quote immediately.',
   },
   {
-    question: 'How do I book an airport pickup at Coimbatore Airport (CJB)?',
-    answer: 'Use the instant calculator above, click "Book This Ride", or reach us directly via Call, WhatsApp, or Email with your flight number. Our driver will wait at the CJB arrival gate — even if your flight is delayed.',
+    question: 'What if my flight into Coimbatore Airport (CJB) lands late?',
+    answer: 'Share your flight number when calling, messaging on WhatsApp, or emailing us. We track arrivals and keep your driver ready at the CJB exit gate without extra stress.',
   },
   {
-    question: 'Can I change my contact details (phone / email) later?',
-    answer: 'Yes! All phone, WhatsApp, email, and fare settings live in one single file (src/config/siteConfig.ts) and can also be previewed live using the "Demo Settings" button in the footer.',
+    question: 'How quickly can I confirm or reschedule a ride?',
+    answer: 'Reach our 24×7 desk directly on a normal phone call, WhatsApp chat, or Gmail. Free cancellation and easy rescheduling are available up to 3 hours before pickup.',
   },
 ];
 

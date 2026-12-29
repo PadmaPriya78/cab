@@ -2,12 +2,12 @@
  * =========================================================================
  * CENTRALIZED SITE CONFIGURATION — ABI CARS
  * =========================================================================
- * Edit the values below to permanently update your brand name, phone number,
- * WhatsApp number, email address, location, and fare calculation formula
- * across the entire website.
+ * Update these values to permanently change brand details, phone/WhatsApp
+ * numbers, booking email, office address, and fare formula settings across
+ * the entire website.
  *
- * TIP: You can also test changes live directly on the website using the
- * "Demo Settings" button in the footer or floating dock!
+ * You can also preview changes locally in your browser via the Footer
+ * "Admin Login" panel (stored only in this browser's localStorage).
  * =========================================================================
  */
 
@@ -20,7 +20,7 @@ export interface FareRatesConfig {
   outstationBaseFare: number;
   /** Extra ghat/mountain charge added for hill station routes */
   hillStationCharge: number;
-  /** Multiplier applied over Sedan fare to estimate Prime SUV fare on custom routes */
+  /** Multiplier applied over Sedan fare to estimate Prime SUV fare on routes without a fixed SUV rate */
   suvMultiplier: number;
   /** Round final calculated fare UP to the nearest multiple of this value (e.g. 100) */
   roundUpTo: number;
@@ -35,34 +35,36 @@ export interface SiteConfig {
   brandHighlight: string;
   tagline: string;
   cityLabel: string;
-  /** 10-digit Indian mobile number (digits only) — demo number, change anytime */
+  /** 10-digit Indian mobile number (digits only) */
   phoneDigits: string;
   /** Country code prefix without '+' (e.g. "91" for India) */
   countryCode: string;
-  /** Primary email address for receiving booking quote inquiries — demo email, change anytime */
+  /** Primary email address for receiving booking quote inquiries */
   email: string;
   /** Office / dispatch address shown in footer & policies */
   address: string;
   /** Operating hours label */
   hoursLabel: string;
-  /** Admin passcode to unlock live Settings modal (change before production!) */
+  /**
+   * Local preview passcode for the Admin Settings modal (client-side only;
+   * do not treat this as production authentication — wire up a real backend
+   * before enabling public live editing).
+   */
   adminPin: string;
-  /** Exact fare calculation rules copied from taxikaaran.vercel.app */
+  /** Fare calculation rules */
   fareRates: FareRatesConfig;
 }
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandName: 'ABI',
   brandHighlight: 'CARS',
-  tagline: 'Coimbatore’s Trusted Cab & Outstation Taxi Service',
+  tagline: 'Coimbatore’s Friendly Fixed-Fare Cab & Hill-Station Service',
   cityLabel: 'Coimbatore · Tamil Nadu',
-  // Demo contact details — change directly here or live via the Footer "Demo Settings" button
   phoneDigits: '7904548478',
   countryCode: '91',
   email: 'kishore.v1663@gmail.com',
   address: 'Gandhipuram Central Bus Stand Area, Coimbatore, Tamil Nadu - 641012',
   hoursLabel: '24×7 Dispatch & Support',
-  // Change this passcode before deploying publicly
   adminPin: 'abi2026',
   fareRates: {
     sedanRatePerKm: 30,
@@ -87,15 +89,19 @@ export function formatPhoneDisplay(phoneDigits: string): string {
 
 /**
  * Helper to build a direct normal phone call tel: link.
- * Clicking directly opens the native phone dialer (no modal, no redirect).
+ * Clicking directly opens the native phone dialer.
  */
 export function buildTelHref(countryCode: string, phoneDigits: string): string {
   const clean = phoneDigits.replace(/\D/g, '');
   const code = countryCode.replace(/\D/g, '') || '91';
+  if (!clean) return 'tel:';
   if (clean.length === 10) {
     return `tel:+${code}${clean}`;
   }
-  return `tel:${clean}`;
+  if (clean.startsWith(code) && clean.length > 10) {
+    return `tel:+${clean}`;
+  }
+  return `tel:+${code}${clean}`;
 }
 
 /** Helper to build a WhatsApp wa.me link with pre-filled text */

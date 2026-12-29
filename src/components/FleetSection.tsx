@@ -17,9 +17,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
   return (
     <section
       id="fleet"
-      className="py-16 sm:py-22 bg-white border-y border-sky-200/70"
+      className="py-12 sm:py-22 bg-white border-y border-sky-200/70"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
           <div className="lg:col-span-6 space-y-3">
             <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
@@ -45,13 +45,13 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
             <div className="relative rounded-[24px] overflow-hidden shadow-lg shadow-[#0b3c5d]/15 border border-sky-200/80 aspect-[16/9]">
               <img
                 src="/images/fleet-lineup.jpg"
-                alt="ABI CARS executive sedan and SUV fleet"
+                alt={`${config.brandName} ${config.brandHighlight} executive sedan and SUV fleet`}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#082f49]/75 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                 <span className="text-xs font-bold uppercase tracking-wider bg-[#0b3c5d]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-sky-200/30">
-                  {config.brandName} {config.brandHighlight} Verified Fleet
+                  {config.brandName} {config.brandHighlight} {t.fleet.verifiedBadge}
                 </span>
               </div>
             </div>

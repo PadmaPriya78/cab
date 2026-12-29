@@ -25,21 +25,28 @@ interface NavbarProps {
   onOpenBooking: () => void;
 }
 
-export const BrandMark: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
+export const BrandMark: React.FC<{ dark?: boolean; compact?: boolean }> = ({
+  dark = false,
+  compact = false,
+}) => {
   const { config } = useSiteConfig();
   return (
-    <div className="flex items-center gap-3">
+    <div className={`flex items-center ${compact ? 'gap-2 sm:gap-3' : 'gap-2.5 sm:gap-3'} min-w-0`}>
       <div
-        className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-sm shrink-0 ${dark
+        className={`${
+          compact ? 'w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl' : 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl'
+        } flex items-center justify-center shadow-sm shrink-0 ${dark
           ? 'bg-sky-500 text-white shadow-sky-900/40'
           : 'bg-[#0b3c5d] text-white shadow-[#0b3c5d]/20'
           }`}
       >
-        <CarFront className="w-6 h-6 stroke-[2.2]" />
+        <CarFront className={compact ? 'w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]' : 'w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]'} />
       </div>
-      <div className="leading-none text-left">
+      <div className="leading-none text-left min-w-0">
         <div
-          className={`text-xl sm:text-2xl font-extrabold font-display tracking-tight ${dark ? 'text-white' : 'text-[#06263d]'
+          className={`${
+            compact ? 'text-[17px] sm:text-xl lg:text-2xl' : 'text-xl sm:text-2xl'
+          } font-extrabold font-display tracking-tight whitespace-nowrap ${dark ? 'text-white' : 'text-[#06263d]'
             }`}
         >
           {config.brandName}{' '}
@@ -48,7 +55,9 @@ export const BrandMark: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
           </span>
         </div>
         <div
-          className={`text-[11px] font-bold tracking-[0.12em] uppercase mt-0.5 ${dark ? 'text-[#e0f2fe]' : 'text-slate-600'
+          className={`${
+            compact ? 'text-[9px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.12em]' : 'text-[10px] sm:text-[11px] tracking-[0.1em]'
+          } font-bold uppercase mt-0.5 truncate max-w-[165px] sm:max-w-none ${dark ? 'text-[#e0f2fe]' : 'text-slate-600'
             }`}
         >
           {config.cityLabel}
@@ -80,6 +89,20 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
 
   const handleNav = (page: PageView, param?: string) => {
     setMenuOpen(false);
@@ -117,22 +140,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'ocean-header border-b border-sky-300/20 shadow-sm'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[80px] gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-[64px] sm:h-[80px] gap-2 sm:gap-4">
             <button
               onClick={() => handleNav('home')}
-              className="shrink-0 focus:outline-none"
+              className="min-w-0 shrink focus:outline-none"
               aria-label="Go to homepage"
             >
-              <BrandMark dark={!scrolled} />
+              <BrandMark dark={!scrolled} compact />
             </button>
 
-            <nav className="hidden lg:flex items-center gap-1.5">
+            <nav className="hidden lg:flex items-center gap-1">
               {navItems.map((item) => (
                 <button
                   key={item.label}
                   onClick={item.action}
-                  className={`px-4 py-2.5 rounded-xl text-[15.5px] font-bold transition-colors ${item.active
+                  className={`px-3.5 py-2.5 rounded-xl text-[15px] font-bold whitespace-nowrap transition-colors ${item.active
                     ? scrolled
                       ? 'text-[#0369a1] bg-sky-50 border border-sky-200'
                       : 'text-white bg-white/15 border border-white/25'
@@ -146,12 +169,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
             </nav>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Language Switcher: English / தமிழ் */}
               <div
                 role="group"
                 aria-label="Language switcher"
-                className={`inline-flex items-center p-0.5 rounded-xl border text-xs font-extrabold ${
+                className={`inline-flex items-center p-0.5 rounded-lg sm:rounded-xl border text-[11px] sm:text-xs font-extrabold ${
                   scrolled
                     ? 'border-sky-200 bg-[#f0f7fb]'
                     : 'border-sky-300/45 bg-[#06263d]/85'
@@ -160,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => setLang('en')}
-                  className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                  className={`px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg transition-all whitespace-nowrap ${
                     lang === 'en'
                       ? scrolled
                         ? 'bg-[#06263d] text-white shadow-sm'
@@ -175,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => setLang('ta')}
-                  className={`px-2.5 py-1.5 rounded-lg transition-all ${
+                  className={`px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg transition-all whitespace-nowrap ${
                     lang === 'ta'
                       ? scrolled
                         ? 'bg-[#06263d] text-white shadow-sm'
@@ -230,13 +253,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 onClick={() => setMenuOpen(true)}
-                className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border transition-colors ${scrolled
+                className={`lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl border transition-colors shrink-0 ${scrolled
                   ? 'border-sky-200 bg-sky-50 text-[#06263d] hover:bg-sky-100'
                   : 'border-sky-300/40 bg-[#06263d]/70 text-white hover:bg-[#0369a1]'
                   }`}
                 aria-label="Open menu"
               >
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             </div>
           </div>
@@ -245,12 +268,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile slide-over drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div
+          className="fixed inset-0 z-50 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div
             className="absolute inset-0 bg-[#06263d]/60 backdrop-blur-sm"
             onClick={() => setMenuOpen(false)}
           />
-          <aside className="relative ml-auto h-full w-full max-w-sm bg-white shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+          <aside className="relative ml-auto h-[100dvh] w-[86vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-sky-100">
                 <BrandMark />

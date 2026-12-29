@@ -19,12 +19,14 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #dcebf4;
+    overflow-x: clip;
   }
 
   body {
     background: linear-gradient(180deg, #dfeef7 0%, #eef6fb 42%, #dcebf4 100%);
     color: #0b2540;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -69,6 +71,14 @@ html[lang="ta"] h3 {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle ocean scrollbars */

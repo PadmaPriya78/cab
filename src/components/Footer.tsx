@@ -34,17 +34,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   );
 
   return (
-    <footer className="bg-[#06263d] text-[#e0f2fe] border-t-4 border-[#0284c7] pt-16 pb-24 sm:pb-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#06263d] text-[#e0f2fe] border-t-4 border-[#0284c7] pt-12 sm:pt-16 pb-28 sm:pb-14">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           <div className="space-y-4">
             <button onClick={() => onNavigate('home')} className="text-left">
               <BrandMark dark />
             </button>
             <p className="text-xs leading-relaxed text-[#e0f2fe]">
-              {config.tagline}. Safe, punctual, and transparent fixed fares for
-              Ooty, Kodaikanal, Adiyogi, Valparai, Munnar, Mysore &amp; South
-              India.
+              {config.tagline}. Straightforward round-figure rides connecting
+              Coimbatore with Ooty, Kodaikanal, Adiyogi, Valparai, Munnar,
+              Mysore &amp; South India.
             </p>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
               <ShieldCheck className="w-4 h-4" />
@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate('destination-detail', dest.id)}
                     className="hover:text-white transition-colors text-left"
                   >
-                    {dest.name} Guide &amp; Fare
+                    {dest.name} {t.footer.guideFare}
                   </button>
                 </li>
               ))}
@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="flex items-center gap-2.5 text-white hover:text-sky-300 font-bold tabular-nums transition-colors"
               >
                 <Phone className="w-4 h-4 text-sky-300 shrink-0" />
-                <span>+91 {phoneDisplay}</span>
+                <span>+{config.countryCode} {phoneDisplay}</span>
               </a>
               <a
                 href={defaultEmailHref}
@@ -171,9 +171,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#bae6fd]">
           <div>
             © {new Date().getFullYear()} {config.brandName}{' '}
-            {config.brandHighlight}. Demo build — edit{' '}
-            <code className="text-white font-semibold">src/config/siteConfig.ts</code> or
-            use the button above to change contact details anytime.
+            {config.brandHighlight}. {config.cityLabel}. All fares shown upfront before you ride.
           </div>
           <div className="text-white font-semibold">{config.hoursLabel}</div>
         </div>

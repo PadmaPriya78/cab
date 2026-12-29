@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Check,
   Lock,
@@ -28,13 +28,28 @@ export const DemoSettingsModal: React.FC = () => {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
-  if (!isSettingsOpen) return null;
-
   const handleClose = () => {
+    setIsUnlocked(false);
     setPinInput('');
     setPinError('');
     setSettingsOpen(false);
   };
+
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isSettingsOpen]);
+
+  if (!isSettingsOpen) return null;
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,8 +69,16 @@ export const DemoSettingsModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#06263d]/75 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg bg-white rounded-[24px] shadow-2xl border border-sky-200 overflow-hidden max-h-[92vh] overflow-y-auto animate-modal-in">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#06263d]/75 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={isUnlocked ? 'Admin Settings' : 'Admin Access Only'}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleClose();
+      }}
+    >
+      <div className="relative w-full max-w-lg bg-white rounded-t-[24px] sm:rounded-[24px] shadow-2xl border border-sky-200 overflow-hidden max-h-[92dvh] overflow-y-auto animate-modal-in pb-[env(safe-area-inset-bottom)]">
         <div className="px-6 py-5 ocean-header text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-white/15 text-[#7dd3fc] flex items-center justify-center">
@@ -168,11 +191,12 @@ export const DemoSettingsModal: React.FC = () => {
                           .slice(0, 12),
                       })
                     }
-                    placeholder="7904548478"
+                    placeholder="10-digit mobile number"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] focus:bg-white text-sm font-mono font-bold text-[#0b2540] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
                   />
                   <span className="text-[10px] text-slate-500 mt-0.5 block">
-                    Direct dial: tel:+91{config.phoneDigits} (+91 {phoneDisplay})
+                    Direct dial: tel:+{config.countryCode}
+                    {config.phoneDigits} (+{config.countryCode} {phoneDisplay})
                   </span>
                 </div>
 
@@ -185,7 +209,7 @@ export const DemoSettingsModal: React.FC = () => {
                     type="email"
                     value={config.email}
                     onChange={(e) => updateConfig({ email: e.target.value })}
-                    placeholder="kishore.v1663@gmail.com"
+                    placeholder="bookings@yourdomain.com"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-[#f8fbfe] focus:bg-white text-sm font-medium text-[#0b2540] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
                   />
                 </div>

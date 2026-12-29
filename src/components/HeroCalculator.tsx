@@ -59,7 +59,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   onBookQuote,
   onViewDestinations,
 }) => {
-  const { config, phoneDisplay, telHref, whatsAppHref, mailtoHref } =
+  const { config, isCustomized, phoneDisplay, telHref, whatsAppHref, mailtoHref } =
     useSiteConfig();
   const { t } = useLanguage();
 
@@ -102,10 +102,10 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
         vehicle: 'sedan',
         tripMode,
         rates: config.fareRates,
-        exactSedanOneWayOverride: isCustomDest
-          ? undefined
-          : selectedDest.exactSedan,
-        exactSuvOneWayOverride: isCustomDest ? undefined : selectedDest.exactSuv,
+        exactSedanOneWayOverride:
+          isCustomDest || isCustomized ? undefined : selectedDest.exactSedan,
+        exactSuvOneWayOverride:
+          isCustomDest || isCustomized ? undefined : selectedDest.exactSuv,
         hourlyHours,
       }),
     [
@@ -114,6 +114,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
       tripMode,
       config.fareRates,
       isCustomDest,
+      isCustomized,
       selectedDest,
       hourlyHours,
     ]
@@ -127,10 +128,10 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
         vehicle: 'suv',
         tripMode,
         rates: config.fareRates,
-        exactSedanOneWayOverride: isCustomDest
-          ? undefined
-          : selectedDest.exactSedan,
-        exactSuvOneWayOverride: isCustomDest ? undefined : selectedDest.exactSuv,
+        exactSedanOneWayOverride:
+          isCustomDest || isCustomized ? undefined : selectedDest.exactSedan,
+        exactSuvOneWayOverride:
+          isCustomDest || isCustomized ? undefined : selectedDest.exactSuv,
         hourlyHours,
       }),
     [
@@ -139,6 +140,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
       tripMode,
       config.fareRates,
       isCustomDest,
+      isCustomized,
       selectedDest,
       hourlyHours,
     ]
@@ -161,14 +163,14 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
       ? 'Executive Sedan (Swift Dzire / Etios)'
       : 'Prime SUV (Ertiga / 6-7 Seater)';
 
-  const summaryText = `Hello ${config.brandName} ${config.brandHighlight}! I would like to book a ride:\n\n• Trip Type: ${tripMode === 'oneway'
+  const summaryText = `Hi ${config.brandName} ${config.brandHighlight} team, I'd like to check cab availability:\n\n• Trip: ${tripMode === 'oneway'
     ? 'One Way'
     : tripMode === 'roundtrip'
       ? 'Round Trip'
-      : `Hourly Rental (${hourlyHours} Hrs)`
-    }\n• Pickup: ${finalPickup}\n• Destination: ${finalDestination}\n• Vehicle: ${vehicleName}\n• Distance: ${activeFare.effectiveKm} KM\n• Estimated Fixed Fare: ${formatINR(
+      : `Hourly (${hourlyHours} Hrs)`
+    }\n• From: ${finalPickup}\n• To: ${finalDestination}\n• Car: ${vehicleName}\n• Distance: ${activeFare.effectiveKm} KM\n• Flat Fare Shown: ${formatINR(
       activeFare.roundedTotal
-    )}\n• Date & Time: ${date} at ${time}\n\nPlease confirm availability.`;
+    )}\n• Pickup Time: ${date} at ${time}\n\nCould you confirm a driver?`;
 
   const handleBook = (e: React.FormEvent) => {
     e.preventDefault();
@@ -188,7 +190,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-[96px] pb-10 sm:pt-[100px] sm:pb-10 lg:pr-52 overflow-hidden bg-gradient-to-br from-[#06263d] via-[#0b3c5d] to-[#0c4a6e] border-b-4 border-[#0284c7]">
+    <section className="relative min-h-[100svh] flex items-center pt-[80px] pb-8 sm:pt-[100px] sm:pb-10 lg:pr-52 overflow-hidden bg-gradient-to-br from-[#06263d] via-[#0b3c5d] to-[#0c4a6e] border-b-4 border-[#0284c7]">
       {/* Subtle hero background photo deeply masked so ZERO text ever fades */}
       <img
         src="/images/hero-ghats.jpg"
@@ -197,33 +199,33 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#06263d]/95 via-[#0b3c5d]/88 to-[#06263d]/86 pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left column: High-contrast headline, actions & stats */}
-          <div className="lg:col-span-6 space-y-5 text-white">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06263d] border border-sky-300/50 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#7dd3fc]" />
-              <span className="text-xs font-bold tracking-wide text-white">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-white min-w-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06263d] border border-sky-300/50 shadow-sm max-w-full">
+              <Sparkles className="w-3.5 h-3.5 text-[#7dd3fc] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-wide text-white truncate">
                 {config.brandName} {config.brandHighlight} · {config.cityLabel}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl xl:text-[50px] font-extrabold font-display tracking-tight leading-[1.12] text-white">
+            <h1 className="text-[28px] leading-[1.15] sm:text-5xl xl:text-[50px] font-extrabold font-display tracking-tight text-white">
               {t.hero.headlinePart1}{' '}
               <span className="text-[#7dd3fc]">{t.hero.headlineHighlight}</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#e0f2fe] max-w-xl leading-relaxed font-medium">
+            <p className="text-[13.5px] sm:text-base text-[#e0f2fe] max-w-xl leading-relaxed font-medium">
               {t.hero.subtitle}
             </p>
 
             {/* Primary direct Call / WhatsApp / Gmail actions */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-0.5">
               <a
                 href={telHref}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] font-extrabold text-sm shadow-lg shadow-[#041827]/40 transition-all active:scale-[0.98] tabular-nums"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] font-extrabold text-sm shadow-lg shadow-[#041827]/40 transition-all active:scale-[0.98] tabular-nums"
               >
-                <Phone className="w-4 h-4 text-[#0284c7]" />
+                <Phone className="w-4 h-4 text-[#0284c7] shrink-0" />
                 <span>{t.hero.callBtn} {phoneDisplay}</span>
               </a>
 
@@ -231,9 +233,9 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 href={whatsAppHref(summaryText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md shadow-[#041827]/30 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[13px] sm:text-sm shadow-md shadow-[#041827]/30 transition-all"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{t.hero.whatsapp}</span>
               </a>
 
@@ -244,39 +246,39 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0369a1] hover:bg-[#0284c7] text-white font-bold text-sm border border-sky-300/60 shadow-md shadow-[#041827]/30 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-[#0369a1] hover:bg-[#0284c7] text-white font-bold text-[13px] sm:text-sm border border-sky-300/60 shadow-md shadow-[#041827]/30 transition-all"
               >
-                <Mail className="w-4 h-4 text-white" />
+                <Mail className="w-4 h-4 text-white shrink-0" />
                 <span>{t.hero.emailUs}</span>
               </a>
             </div>
 
             {/* Solid high-contrast stats cards */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg pt-1">
-              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-3 shadow-md">
-                <div className="text-lg sm:text-2xl font-extrabold font-mono text-white tabular-nums">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg pt-0.5">
+              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-2.5 sm:p-3 shadow-md min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold font-mono text-white tabular-nums">
                   ₹{config.fareRates.sedanRatePerKm}
-                  <span className="text-xs font-sans font-semibold text-[#7dd3fc]">
+                  <span className="text-[11px] sm:text-xs font-sans font-semibold text-[#7dd3fc]">
                     /km
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-[#e0f2fe] mt-0.5">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#e0f2fe] mt-0.5 leading-tight">
                   {t.hero.statSedanLabel}
                 </div>
               </div>
-              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-3 shadow-md">
-                <div className="text-lg sm:text-2xl font-extrabold font-mono text-[#7dd3fc]">
+              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-2.5 sm:p-3 shadow-md min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold font-mono text-[#7dd3fc]">
                   {t.hero.statPickupValue}
                 </div>
-                <div className="text-[11px] font-semibold text-[#e0f2fe] mt-0.5">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#e0f2fe] mt-0.5 leading-tight">
                   {t.hero.statPickupLabel}
                 </div>
               </div>
-              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-3 shadow-md">
-                <div className="text-lg sm:text-2xl font-extrabold font-mono text-white">
+              <div className="rounded-xl bg-[#06263d] border border-sky-300/45 p-2.5 sm:p-3 shadow-md min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold font-mono text-white">
                   24×7
                 </div>
-                <div className="text-[11px] font-semibold text-[#e0f2fe] mt-0.5">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#e0f2fe] mt-0.5 leading-tight">
                   {t.hero.statDeskLabel}
                 </div>
               </div>
@@ -284,31 +286,31 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
 
             <button
               onClick={onViewDestinations}
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-[#7dd3fc] underline underline-offset-4 decoration-[#7dd3fc] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-bold text-white hover:text-[#7dd3fc] underline underline-offset-4 decoration-[#7dd3fc] transition-colors text-left"
             >
               <span>{t.hero.exploreLink}</span>
-              <ArrowRight className="w-4 h-4 text-[#7dd3fc]" />
+              <ArrowRight className="w-4 h-4 text-[#7dd3fc] shrink-0" />
             </button>
           </div>
 
           {/* Right column: Compact crisp white Instant Fare Calculator that fits inside 1 screen */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <form
               onSubmit={handleBook}
-              className="bg-white rounded-[22px] shadow-[0_24px_60px_-16px_rgba(4,24,39,0.5)] border border-sky-200 overflow-hidden"
+              className="bg-white rounded-[20px] sm:rounded-[22px] shadow-[0_24px_60px_-16px_rgba(4,24,39,0.5)] border border-sky-200 overflow-hidden"
             >
-              <div className="px-5 pt-4 pb-3 bg-[#f0f7fb] border-b border-sky-200/80">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div>
-                    <h2 className="text-base sm:text-lg font-extrabold font-display text-[#06263d]">
+              <div className="px-4 sm:px-5 pt-4 pb-3 bg-[#f0f7fb] border-b border-sky-200/80">
+                <div className="flex items-start sm:items-center justify-between gap-2 mb-3">
+                  <div className="min-w-0">
+                    <h2 className="text-[15px] sm:text-lg font-extrabold font-display text-[#06263d]">
                       {t.hero.calcTitle}
                     </h2>
                     <p className="text-[11px] font-medium text-slate-600">
                       {t.hero.calcSubtitle}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
-                    <ShieldCheck className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">
+                    <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     {t.hero.fixedBadge}
                   </span>
                 </div>
@@ -411,7 +413,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 {isCustomPickup && (
                   <input
                     type="text"
-                    placeholder="Enter pickup area or landmark in Coimbatore..."
+                    placeholder={t.hero.customPickupPh}
                     value={customPickup}
                     onChange={(e) => setCustomPickup(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-xs sm:text-sm text-[#06263d] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
@@ -422,7 +424,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                   <div className="p-3 rounded-xl bg-[#f0f9ff] border border-sky-200 space-y-2.5">
                     <input
                       type="text"
-                      placeholder="Enter destination city or place name..."
+                      placeholder={t.hero.customDestPh}
                       value={customDestination}
                       onChange={(e) => setCustomDestination(e.target.value)}
                       className="w-full px-3 py-1.5 rounded-lg border border-sky-200 bg-white text-xs sm:text-sm text-[#06263d] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
@@ -430,7 +432,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                       <div className="flex-1">
                         <div className="flex items-center justify-between text-xs font-bold text-[#06263d] mb-1">
-                          <span>One-Way Distance</span>
+                          <span>{t.hero.oneWayDist}</span>
                           <span className="font-mono">{customKm} KM</span>
                         </div>
                         <input
@@ -450,11 +452,11 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                         }
                         className="px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold text-[#06263d] focus:outline-none"
                       >
-                        <option value="local">Local / City</option>
-                        <option value="airport">Airport Transfer</option>
-                        <option value="outstation">Outstation Highway</option>
+                        <option value="local">{t.hero.localCity}</option>
+                        <option value="airport">{t.hero.airportTransfer}</option>
+                        <option value="outstation">{t.hero.outstationHwy}</option>
                         <option value="hillstation">
-                          Hill Station (+₹{config.fareRates.hillStationCharge})
+                          {t.hero.hillStation} (+₹{config.fareRates.hillStationCharge})
                         </option>
                       </select>
                     </div>
@@ -462,83 +464,83 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 )}
 
                 {/* Vehicle Selector */}
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                   <button
                     type="button"
                     onClick={() => setVehicleClass('sedan')}
-                    className={`p-2.5 rounded-xl border-2 text-left transition-all ${
+                    className={`p-2 sm:p-2.5 rounded-xl border-2 text-left transition-all min-w-0 ${
                       vehicleClass === 'sedan'
                         ? 'border-[#0284c7] bg-[#f0f9ff] shadow-sm'
                         : 'border-sky-200/80 bg-white hover:border-sky-300'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#06263d]">
-                        <Car className="w-3.5 h-3.5 text-[#0284c7]" />
+                    <div className="flex items-center justify-between gap-1 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-extrabold text-[#06263d] whitespace-nowrap">
+                        <Car className="w-3.5 h-3.5 text-[#0284c7] shrink-0 hidden min-[380px]:inline" />
                         {t.hero.sedan}
                       </span>
-                      <span className="font-mono text-sm font-extrabold text-[#06263d] tabular-nums">
+                      <span className="font-mono text-[12.5px] sm:text-sm font-extrabold text-[#06263d] tabular-nums whitespace-nowrap">
                         {formatINR(sedanFare.roundedTotal)}
                       </span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-600 mt-0.5 flex items-center gap-1">
-                      <Users className="w-3 h-3 text-[#0369a1]" />
-                      <span>{t.hero.sedanMeta}</span>
+                    <div className="text-[10px] sm:text-[11px] font-medium text-slate-600 mt-0.5 flex items-center gap-1 truncate">
+                      <Users className="w-3 h-3 text-[#0369a1] shrink-0" />
+                      <span className="truncate">{t.hero.sedanMeta}</span>
                     </div>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setVehicleClass('suv')}
-                    className={`p-2.5 rounded-xl border-2 text-left transition-all ${
+                    className={`p-2 sm:p-2.5 rounded-xl border-2 text-left transition-all min-w-0 ${
                       vehicleClass === 'suv'
                         ? 'border-[#0284c7] bg-[#f0f9ff] shadow-sm'
                         : 'border-sky-200/80 bg-white hover:border-sky-300'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#06263d]">
-                        <Car className="w-3.5 h-3.5 text-[#0284c7]" />
+                    <div className="flex items-center justify-between gap-1 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-extrabold text-[#06263d] whitespace-nowrap">
+                        <Car className="w-3.5 h-3.5 text-[#0284c7] shrink-0 hidden min-[380px]:inline" />
                         {t.hero.suv}
                       </span>
-                      <span className="font-mono text-sm font-extrabold text-[#06263d] tabular-nums">
+                      <span className="font-mono text-[12.5px] sm:text-sm font-extrabold text-[#06263d] tabular-nums whitespace-nowrap">
                         {formatINR(suvFare.roundedTotal)}
                       </span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-600 mt-0.5 flex items-center gap-1">
-                      <Users className="w-3 h-3 text-[#0369a1]" />
-                      <span>{t.hero.suvMeta}</span>
+                    <div className="text-[10px] sm:text-[11px] font-medium text-slate-600 mt-0.5 flex items-center gap-1 truncate">
+                      <Users className="w-3 h-3 text-[#0369a1] shrink-0" />
+                      <span className="truncate">{t.hero.suvMeta}</span>
                     </div>
                   </button>
                 </div>
 
                 {/* Date & Time */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="min-w-0">
                     <label className="block text-[10px] font-extrabold uppercase tracking-wider text-[#06263d] mb-1">
                       {t.hero.pickupDate}
                     </label>
                     <div className="relative">
-                      <Calendar className="w-3.5 h-3.5 text-[#0369a1] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Calendar className="w-3.5 h-3.5 text-[#0369a1] absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="date"
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-bold text-[#06263d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
+                        className="w-full min-w-0 pl-8 sm:pl-9 pr-2 sm:pr-3 py-2 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-bold text-[#06263d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
                       />
                     </div>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label className="block text-[10px] font-extrabold uppercase tracking-wider text-[#06263d] mb-1">
                       {t.hero.pickupTime}
                     </label>
                     <div className="relative">
-                      <Clock className="w-3.5 h-3.5 text-[#0369a1] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Clock className="w-3.5 h-3.5 text-[#0369a1] absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="time"
                         value={time}
                         onChange={(e) => setTime(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-bold text-[#06263d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
+                        className="w-full min-w-0 pl-8 sm:pl-9 pr-2 sm:pr-3 py-2 rounded-xl border border-sky-200 bg-[#f8fbfe] text-xs font-bold text-[#06263d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/30"
                       />
                     </div>
                   </div>
@@ -548,7 +550,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 <div className="rounded-xl bg-[#06263d] text-white p-3.5 space-y-2 border border-sky-700/60">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2 text-[11px] font-bold text-[#7dd3fc] uppercase tracking-wider">
+                      <div className="flex items-center gap-2 text-[11px] font-bold text-[#7dd3fc] uppercase tracking-wider flex-wrap">
                         <span>
                           {tripMode === 'hourly'
                             ? `${hourlyHours} ${t.hero.rentalPkg}`
@@ -560,7 +562,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                           tripMode !== 'hourly' && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0284c7]/40 text-white text-[10px] font-bold normal-case tracking-normal">
                               <Mountain className="w-3 h-3" />
-                              Ghat Incl.
+                              {t.hero.ghatIncl}
                             </span>
                           )}
                       </div>
@@ -569,7 +571,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                         {tripMode !== 'hourly' && !isCustomDest
                           ? ` · ${selectedDest.duration}`
                           : ''}
-                        {tripMode === 'roundtrip' ? ' (up & down)' : ''}
+                        {tripMode === 'roundtrip' ? ` (${t.hero.upAndDown})` : ''}
                       </div>
                     </div>
                     <div className="text-right">
@@ -614,7 +616,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                         <>
                           <div className="flex justify-between">
                             <span>
-                              Distance ({activeFare.effectiveKm} km × ₹
+                              {t.hero.distanceLabel} ({activeFare.effectiveKm} km × ₹
                               {activeFare.ratePerKm}/km)
                             </span>
                             <span>{formatINR(activeFare.distanceCost)}</span>
@@ -623,20 +625,20 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                             <span>
                               {activeCategory === 'local' ||
                                 activeCategory === 'airport'
-                                ? 'Local / Airport Base Fare'
-                                : 'Outstation Base Fare'}
+                                ? t.hero.localBase
+                                : t.hero.outstationBase}
                             </span>
                             <span>{formatINR(activeFare.baseFare)}</span>
                           </div>
                           {activeFare.hillCharge > 0 && (
                             <div className="flex justify-between">
-                              <span>Hill Station Ghat Charge</span>
+                              <span>{t.hero.hillCharge}</span>
                               <span>{formatINR(activeFare.hillCharge)}</span>
                             </div>
                           )}
                           <div className="flex justify-between text-[#7dd3fc] pt-1 border-t border-white/15">
                             <span>
-                              Subtotal → Rounded up to ₹
+                              {t.hero.subtotalRounded} ₹
                               {config.fareRates.roundUpTo}
                             </span>
                             <span className="text-white font-bold">
@@ -651,21 +653,21 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                 </div>
 
                 {/* Actions */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <button
                     type="submit"
-                    className="sm:col-span-2 py-3 px-4 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-extrabold text-sm shadow-md shadow-sky-600/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+                    className="col-span-2 py-3 px-3 sm:px-4 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-extrabold text-[13px] sm:text-sm shadow-md shadow-sky-600/25 flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-[0.99] whitespace-nowrap"
                   >
                     <span>
                       {t.hero.bookNow} · {formatINR(activeFare.roundedTotal)}
                     </span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                   <a
                     href={telHref}
-                    className="py-3 px-4 rounded-xl bg-[#f0f9ff] hover:bg-[#e0f2fe] border border-sky-300 text-[#06263d] font-extrabold text-sm flex items-center justify-center gap-1.5 transition-all"
+                    className="py-3 px-2 sm:px-4 rounded-xl bg-[#f0f9ff] hover:bg-[#e0f2fe] border border-sky-300 text-[#06263d] font-extrabold text-[13px] sm:text-sm flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
                   >
-                    <Phone className="w-4 h-4 text-[#0284c7]" />
+                    <Phone className="w-4 h-4 text-[#0284c7] shrink-0" />
                     <span>{t.hero.callBtn}</span>
                   </a>
                 </div>

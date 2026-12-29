@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
 import { BLOGS_DATA, type BlogPost } from '../data/blogsData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface BlogsPageProps {
   onBack: () => void;
@@ -11,24 +12,25 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
   onBack,
   onSelectPost,
 }) => {
+  const { t } = useLanguage();
   return (
-    <div className="pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-20 sm:pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-bold text-[#0369a1] hover:text-[#0b3c5d] mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          {t.common.backHome}
         </button>
 
         <div className="mb-10 space-y-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
             <BookOpen className="w-3.5 h-3.5" />
-            Travel Blogs &amp; Advisories
+            Road-Trip Notes &amp; Tips
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-[#0b2540]">
-            Coimbatore Taxi &amp; Road-Trip Guides
+            Local Guides for Driving Out of Coimbatore
           </h1>
         </div>
 
@@ -83,15 +85,16 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
   onBack,
   onSelectDestination,
 }) => {
+  const { t } = useLanguage();
   return (
-    <div className="pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="pt-20 sm:pt-28 pb-20 bg-[#f0f7fb] min-h-screen">
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-bold text-[#0369a1] hover:text-[#0b3c5d]"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to All Guides
+          {t.common.backGuides}
         </button>
 
         <article className="ocean-card rounded-[24px] p-6 sm:p-10 space-y-6">
@@ -153,7 +156,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                 onClick={() => onSelectDestination(post.relatedDestinationId!)}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b3c5d] hover:bg-[#0284c7] text-white font-extrabold text-sm transition-colors"
               >
-                <span>View Related Itinerary &amp; Fixed Fares</span>
+                <span>See Matching Trip Plan &amp; Flat Fares</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

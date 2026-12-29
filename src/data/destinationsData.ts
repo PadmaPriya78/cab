@@ -52,1274 +52,543 @@ export interface DestinationGuide {
 
 export const DESTINATIONS_DATA: DestinationGuide[] = [
   {
-    "id": "ooty",
-    "name": "Ooty & Coonoor",
-    "title": "Ooty & Coonoor Travel Guide & Cab Itinerary",
-    "tagline": "Queen of Hill Stations in the Nilgiris",
-    "distanceFromCbe": "88 KM",
-    "driveTime": "3.0 Hours",
-    "isHillStation": true,
-    "category": "hillstation",
-    "fixedFareSedan": 3300,
-    "fixedFareSUV": 4500,
-    "aboutCity": "Nestled in the Nilgiri Hills at an altitude of 2,240 meters, Udhagamandalam (Ooty) was once the summer capital of the Madras Presidency. Famous for emerald green tea slopes, towering eucalyptus trees, colonial bungalows, and the UNESCO Heritage Nilgiri Mountain Railway, it offers refreshing weather year-round.",
-    "highlights": [
-      "36 Hairpin Bends Thrill",
-      "Sim's Park Coonoor",
-      "Tea Factory & Chocolate Tasting",
-      "Doddabetta Peak View"
+    id: 'ooty',
+    name: 'Ooty & Coonoor',
+    title: 'Ooty & Coonoor Day-Trip Plan & Flat Cab Rates',
+    tagline: 'Tea slopes, crisp air & 36 classic hill bends',
+    distanceFromCbe: '88 KM',
+    driveTime: '3.0 Hours',
+    isHillStation: true,
+    category: 'hillstation',
+    fixedFareSedan: 3300,
+    fixedFareSUV: 4500,
+    aboutCity:
+      'Climbing above the plains to 2,240 metres, Ooty and neighbouring Coonoor reward you with misty eucalyptus lanes, neatly combed tea gardens, heritage bungalows, and the historic Nilgiri Mountain Railway. Even a single day out of Coimbatore feels like a proper cool-weather reset.',
+    highlights: [
+      'Classic 36-Bend Ghat Climb',
+      'Sim’s Park Stroll in Coonoor',
+      'Live Tea & Chocolate Stops',
+      'Views from Doddabetta Ridge',
     ],
-    "itinerary": [
-      {
-        "time": "06:00 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Early morning pickup from Coimbatore Airport or hotel. Enjoy the cool morning breeze through Mettupalayam foothills."
-      },
-      {
-        "time": "07:30 AM",
-        "title": "Breakfast Stop in Mettupalayam / Burliar",
-        "description": "Enjoy steaming hot idlis and crisp vadas with Nilgiri filter coffee at highway vegetarian restaurants."
-      },
-      {
-        "time": "08:30 AM",
-        "title": "Drive up the 36 Hairpin Bends",
-        "description": "Ascend the scenic ghat road through Kallar fruit gardens and Coonoor valley with photo stops at Kattery Dam."
-      },
-      {
-        "time": "10:30 AM",
-        "title": "Explore Sim's Park & Dolphin's Nose (Coonoor)",
-        "description": "Stroll through the 12-hectare botanical park featuring rare tree species, followed by breathtaking views of Catherine Falls."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Authentic Badaga & South Indian Lunch",
-        "description": "Relish lunch at traditional Nilgiri eateries or hillside restaurants with panoramic valley views."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Tea Museum & Chocolate Factory",
-        "description": "See orthodox tea processing from leaf to cup and sample freshly tempered Ooty chocolates."
-      },
-      {
-        "time": "04:30 PM",
-        "title": "Ooty Lake & Botanical Garden",
-        "description": "Boating at the star attraction Ooty Lake and relaxed walking across the lush Victorian Botanical Garden."
-      },
-      {
-        "time": "06:30 PM",
-        "title": "Return Drive or Hotel Check-in",
-        "description": "Comfortable downhill journey back to Coimbatore or drop at your hillside resort."
-      }
+    itinerary: [
+      { time: '06:00 AM', title: 'Leave Coimbatore Early', description: 'Start from CJB Airport, your hotel, or home to beat Mettupalayam traffic and enjoy fresh morning air.' },
+      { time: '07:30 AM', title: 'Tiffin Stop Near the Foothills', description: 'Pause for soft idlis, hot vadas, and strong filter coffee before the switchbacks begin.' },
+      { time: '08:30 AM', title: 'Climb the 36 Hairpin Turns', description: 'Cruise smoothly past Kallar orchards and tea terraces with a short photo halt overlooking Kattery.' },
+      { time: '10:30 AM', title: 'Coonoor: Sim’s Park & Dolphin’s Nose', description: 'Stretch your legs under rare hillside trees, then catch sweeping views toward Catherine Falls.' },
+      { time: '01:00 PM', title: 'Unwind Over a Hill Lunch', description: 'Stop at a quiet Coonoor or Ooty dining room for regional Badaga plates or comforting South Indian meals.' },
+      { time: '02:30 PM', title: 'Tea Factory & Fresh Chocolates', description: 'Watch leaves turn into cup-ready Nilgiri tea and pick up small-batch dark chocolates for home.' },
+      { time: '04:30 PM', title: 'Ooty Lake & Botanical Garden', description: 'Take a relaxed boat loop across the lake or wander the terraced lawns before dusk cools down.' },
+      { time: '06:30 PM', title: 'Resort Drop or Ride Back Down', description: 'Check in at your hill stay or descend comfortably back to Coimbatore with steady engine braking.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Kallar Horticulture Farm",
-        "distance": "38 KM from CBE",
-        "description": "Sprawling government fruit orchards and exotic spice plants at the base of the ghats."
-      },
-      {
-        "name": "Kattery Waterfalls & Park",
-        "distance": "65 KM from CBE",
-        "description": "Scenic mountain stop with bridge viewpoints and tea estate panoramas."
-      },
-      {
-        "name": "Lamb's Rock & Dolphin's Nose",
-        "distance": "78 KM from CBE",
-        "description": "Stunning precipice with 180-degree vistas of the Coimbatore plains and Catherine Falls."
-      },
-      {
-        "name": "Valley Viewpoint Coonoor",
-        "distance": "72 KM from CBE",
-        "description": "Famous viewpoint overlooking the emerald tea gardens and mountain railway track."
-      }
+    onTheWaySightseeing: [
+      { name: 'Kallar Horticulture Farm', distance: '38 KM from CBE', description: 'Quiet government orchard filled with tropical fruit trees and spice plots right before the climb.' },
+      { name: 'Kattery Waterfalls & Park', distance: '65 KM from CBE', description: 'Easy roadside bridge stop with cascading hill runoff and tea slopes behind it.' },
+      { name: 'Lamb’s Rock & Dolphin’s Nose', distance: '78 KM from CBE', description: 'Open cliff edges looking out over the Coimbatore plains and Catherine Falls.' },
+      { name: 'Valley Viewpoint Coonoor', distance: '72 KM from CBE', description: 'Wide curve viewpoint framing the toy-train line cutting across bright green tea estates.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Savoy - IHCL SeleQtions",
-        "tier": "Luxury Resort",
-        "area": "Ooty Town",
-        "highlight": "Colonial heritage luxury with manicured lawns and fireplace cottages."
-      },
-      {
-        "name": "Sterling Ooty Fern Hill",
-        "tier": "Luxury Resort",
-        "area": "Fern Hill",
-        "highlight": "Spectacular valley views, organic farm dining, and indoor recreation."
-      },
-      {
-        "name": "Gateway Coonoor (Taj)",
-        "tier": "Heritage Stay",
-        "area": "Upper Coonoor",
-        "highlight": "Peaceful Nilgiri retreat surrounded by British-era gardens."
-      },
-      {
-        "name": "Hotel Gem Park",
-        "tier": "Comfort & Budget",
-        "area": "Sheddon Road, Ooty",
-        "highlight": "Central location, heated indoor pool, and family-friendly suites."
-      }
+    niceHotels: [
+      { name: 'Savoy - IHCL SeleQtions', tier: 'Luxury Resort', area: 'Ooty Town', highlight: 'Timeless hill cottages with fireplace lounges and trimmed rose lawns.' },
+      { name: 'Sterling Ooty Fern Hill', tier: 'Luxury Resort', area: 'Fern Hill', highlight: 'Wide valley decks, family play areas, and farm-fresh dining.' },
+      { name: 'Gateway Coonoor (Taj)', tier: 'Heritage Stay', area: 'Upper Coonoor', highlight: 'Calm garden retreat tucked away from Ooty town crowds.' },
+      { name: 'Hotel Gem Park', tier: 'Comfort & Budget', area: 'Sheddon Road, Ooty', highlight: 'Handy central spot featuring a heated pool and roomy family suites.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "A2B (Adyar Ananda Bhavan)",
-        "location": "Mettupalayam Highway (Near Karamadai)",
-        "features": "Spacious clean restrooms, parking, pure veg dining, filter coffee"
-      },
-      {
-        "name": "Sri Annapoorna",
-        "location": "Mettupalayam Main Road",
-        "features": "Spotless washrooms, famous sambar vada, quick takeaway snacks"
-      },
-      {
-        "name": "Coonoor Hill Station Rest Point",
-        "location": "Near Coonoor Bus Stand",
-        "features": "Clean tourist facility, tea stalls, ATM"
-      }
+    restRoomsAndStops: [
+      { name: 'A2B (Adyar Ananda Bhavan)', location: 'Mettupalayam Highway (Near Karamadai)', features: 'Clean family washrooms, wide parking, quick veg tiffin & coffee' },
+      { name: 'Sri Annapoorna', location: 'Mettupalayam Main Road', features: 'Well-kept restrooms, signature sambar vada, speedy counter service' },
+      { name: 'Coonoor Hill Station Rest Point', location: 'Near Coonoor Bus Stand', features: 'Tourist convenience centre, hot tea stalls, and ATM access' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Ooty Varkey (Nilgiri Puff Biscuit)",
-        "famousAt": "West Coast Bakery / Modern Stores",
-        "description": "Crispy, layered flaky pastry biscuit best paired with hot cardamom tea."
-      },
-      {
-        "dish": "Handmade Nilgiri Chocolates",
-        "famousAt": "King Star & Moddy's Confectionery",
-        "description": "Rich dark chocolates infused with roasted almonds, rum raisins, and coffee."
-      },
-      {
-        "dish": "Traditional Badaga Sandhavai & Eragi Pittu",
-        "famousAt": "Native Nilgiri Eateries",
-        "description": "Steamed rice noodles and millet delicacies prepared with local hill spices."
-      },
-      {
-        "dish": "Fresh Nilgiri Tea & Masala Chai",
-        "famousAt": "Doddabetta Tea Factory Outlet",
-        "description": "Pure high-grown black orthodox and green tea brewed fresh on the mountainside."
-      }
+    favoriteFoods: [
+      { dish: 'Ooty Varkey', famousAt: 'West Coast Bakery / Modern Stores', description: 'Crisp, layered flaky biscuit made for dipping into steaming hill tea.' },
+      { dish: 'Handmade Nilgiri Chocolates', famousAt: 'King Star & Moddy’s Confectionery', description: 'Nutty dark squares, coffee centres, and fruit truffles packed fresh.' },
+      { dish: 'Badaga Sandhavai & Eragi Pittu', famousAt: 'Native Nilgiri Eateries', description: 'Warm rice noodles and steamed millet dishes seasoned simply with local spices.' },
+      { dish: 'Fresh Nilgiri Tea', famousAt: 'Doddabetta Tea Factory Outlet', description: 'Brisk high-altitude black and green teas poured straight from the estate.' },
     ],
-    "cultureAndTips": [
-      "Nilgiris has a strict plastic-free ban: single-use plastic water bottles and carry bags are prohibited.",
-      "Carry warm fleece jackets and rain umbrellas as mountain weather can shift quickly into fog and rain.",
-      "Our drivers are seasoned with the 36 hairpin bends and drive at controlled, motion-sickness-friendly speeds.",
-      "Pre-booking the Toy Train (NMR) from Mettupalayam to Ooty on IRCTC 30 days in advance is recommended."
-    ]
+    cultureAndTips: [
+      'Leave single-use plastic water bottles behind — the Nilgiris strictly enforces a plastic ban at checkpoints.',
+      'Even in summer, carry a light fleece and compact umbrella; mountain fog rolls in quickly after 4 PM.',
+      'Our drivers take the 36 bends smoothly with minimal sudden braking to help avoid motion sickness.',
+      'If you want the Mettupalayam–Ooty toy train, lock in IRCTC seats around 30 days ahead.',
+    ],
   },
   {
-    "id": "adiyogi",
-    "name": "Isha Yoga Center & Adiyogi",
-    "title": "Isha Yoga Center & Adiyogi Shiva Statue Itinerary & Guide",
-    "tagline": "World's Largest Bust Sculpture at Velliangiri Foothills",
-    "distanceFromCbe": "32 KM",
-    "driveTime": "1.0 Hour",
-    "isHillStation": false,
-    "category": "spiritual",
-    "fixedFareSedan": 1100,
-    "fixedFareSUV": 1600,
-    "aboutCity": "Set at the tranquil base of the sacred Velliangiri Mountains (known as the Southern Kailash), the Isha Yoga Center was founded by Sadhguru. It is home to the majestic 112-foot Adiyogi Shiva statue, consecrated by the Guinness World Records, alongside the uniquely consecrated Dhyanalinga and Linga Bhairavi meditation spaces.",
-    "highlights": [
-      "112-foot Adiyogi Shiva Statue",
-      "Dhyanalinga Meditation Space",
-      "Holy Theerthakund Dips",
-      "Evening 3D Laser Projection Show"
+    id: 'adiyogi',
+    name: 'Isha Yoga Center & Adiyogi',
+    title: 'Adiyogi & Isha Ashram Half-Day Cab Plan',
+    tagline: 'Peaceful evening drive to the Velliangiri foothills',
+    distanceFromCbe: '32 KM',
+    driveTime: '1.0 Hour',
+    isHillStation: false,
+    category: 'spiritual',
+    fixedFareSedan: 1100,
+    fixedFareSUV: 1600,
+    aboutCity:
+      'Just an hour west of town at the edge of the Velliangiri hills, the Isha Yoga Center blends quiet meditation spaces with dramatic mountain views. Visitors come for Dhyanalinga, Linga Bhairavi, the consecrated water tanks, and the towering 112-foot black steel Adiyogi bust.',
+    highlights: [
+      '112-ft Adiyogi Plaza',
+      'Quiet Dhyanalinga Dome',
+      'Suryakund & Chandrakund',
+      'Weekend 3D Light Show',
     ],
-    "itinerary": [
-      {
-        "time": "02:30 PM",
-        "title": "Pickup from Coimbatore City / Airport",
-        "description": "Smooth direct drive through Siruvani Road surrounded by coconut groves and Western Ghat horizons."
-      },
-      {
-        "time": "03:45 PM",
-        "title": "Arrival & Theerthakund Holy Bath",
-        "description": "Experience the energizing subterranean water body (Suryakund for men, Chandrakund for women) with consecrated rasalingas."
-      },
-      {
-        "time": "04:45 PM",
-        "title": "Dhyanalinga & Linga Bhairavi Meditation",
-        "description": "Sit in silent contemplation beneath the massive brick dome of Dhyanalinga, followed by evening Aarti at Devi temple."
-      },
-      {
-        "time": "06:15 PM",
-        "title": "Walk to 112-ft Adiyogi Statue",
-        "description": "Capture panoramic evening photographs in front of the colossal black steel bust as the sun sets over the mountains."
-      },
-      {
-        "time": "07:00 PM",
-        "title": "Adiyogi Divya Darshanam Light Show",
-        "description": "Watch the spellbinding 14-minute 3D laser mapping projection on the face of the Adiyogi statue accompanied by music."
-      },
-      {
-        "time": "08:00 PM",
-        "title": "Dinner at Moondram Pirai / Peepal Cafe",
-        "description": "Enjoy healthy organic multi-grain dosas, herbal drinks, and pure vegetarian South Indian dinner."
-      },
-      {
-        "time": "09:00 PM",
-        "title": "Comfortable Return to Coimbatore",
-        "description": "Cab drops you safely back at your hotel, airport, or railway junction."
-      }
+    itinerary: [
+      { time: '02:30 PM', title: 'City or Airport Pickup', description: 'Head west along Siruvani Road past swaying coconut groves and rising foothills.' },
+      { time: '03:45 PM', title: 'Entry & Theerthakund Dip', description: 'Store footwear and phones, then step into the cool subterranean tanks (separate pools for men and women).' },
+      { time: '04:45 PM', title: 'Dhyanalinga & Linga Bhairavi', description: 'Spend unhurried silence inside the brick dome before visiting the vibrant Devi shrine.' },
+      { time: '06:15 PM', title: 'Golden Hour at Adiyogi', description: 'Stroll out to the wide courtyard as sunset light catches the Velliangiri ridge behind the statue.' },
+      { time: '07:00 PM', title: 'Adiyogi Divya Darshanam Show', description: 'Watch the 14-minute projection mapping story glow across Adiyogi on weekends and special days.' },
+      { time: '08:00 PM', title: 'Light Millet Dinner', description: 'Grab warm dosas, herbal drinks, and pure-veg dishes at Moondram Pirai or Peepal Cafe.' },
+      { time: '09:00 PM', title: 'Easy Ride Back to Town', description: 'Walk straight to your waiting cab for a calm drop at your hotel, station, or CJB.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Perur Pateeswarar Temple",
-        "distance": "8 KM from CBE",
-        "description": "2,000-year-old Chola-era temple renowned for the Kanaka Sabha hall of intricately carved stone pillars."
-      },
-      {
-        "name": "Velliangiri Hills Foothills (Poondi)",
-        "distance": "28 KM from CBE",
-        "description": "Sacred mountain base with centuries-old Shiva temple and refreshing stream breeze."
-      },
-      {
-        "name": "Madukkarai Forest Corridor Views",
-        "distance": "20 KM from CBE",
-        "description": "Lush greenery, peacock crossings, and coconut plantations lining the countryside."
-      }
+    onTheWaySightseeing: [
+      { name: 'Perur Pateeswarar Temple', distance: '8 KM from CBE', description: 'Ancient Chola shrine famed for the finely carved stone pillars of its Kanaka Sabha hall.' },
+      { name: 'Velliangiri Hills Foothills (Poondi)', distance: '28 KM from CBE', description: 'Breezy hill-base temple village where forest streams meet the plains.' },
+      { name: 'Madukkarai Forest Corridor Views', distance: '20 KM from CBE', description: 'Open green stretches lined with palms, farm lanes, and occasional peacocks.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Nadhi Isha Cottages & Chitra",
-        "tier": "Heritage Stay",
-        "area": "Inside / Near Ashram",
-        "highlight": "Serene ashram-style stay with access to silent meditation areas."
-      },
-      {
-        "name": "Radisson Blu Coimbatore",
-        "tier": "Luxury Resort",
-        "area": "Peelamedu, CBE",
-        "highlight": "Premium 5-star comfort near Coimbatore Airport with pool and multi-cuisine restaurants."
-      },
-      {
-        "name": "Le Meridien Coimbatore",
-        "tier": "Luxury Resort",
-        "area": "Avinashi Road",
-        "highlight": "International luxury suites, spa, and seamless highway access to Isha."
-      },
-      {
-        "name": "Poondi Temple Guesthouses",
-        "tier": "Comfort & Budget",
-        "area": "Poondi Foothills",
-        "highlight": "Affordable, simple devotee accommodations close to Velliangiri base."
-      }
+    niceHotels: [
+      { name: 'Nadhi Isha Cottages & Chitra', tier: 'Heritage Stay', area: 'Inside / Near Ashram', highlight: 'Simple, serene rooms close to morning programs and silent spaces.' },
+      { name: 'Radisson Blu Coimbatore', tier: 'Luxury Resort', area: 'Peelamedu, CBE', highlight: 'Upscale city stay near CJB Airport with easy highway departure.' },
+      { name: 'Le Meridien Coimbatore', tier: 'Luxury Resort', area: 'Avinashi Road', highlight: 'Spacious rooms, spa, and quick bypass link heading west.' },
+      { name: 'Poondi Temple Guesthouses', tier: 'Comfort & Budget', area: 'Poondi Foothills', highlight: 'No-frills pilgrim stays tucked right beside the foothills.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Isha Welcome Point Restrooms",
-        "location": "Adiyogi Entry Plaza",
-        "features": "Massive clean public facility, shoe counters, luggage lockers"
-      },
-      {
-        "name": "Sri Krishna Sweets Highway Counter",
-        "location": "Perur Bypass",
-        "features": "Clean washrooms, fresh Mysorepak, filter coffee"
-      },
-      {
-        "name": "Siruvani Road Highway Food Plaza",
-        "location": "Thondamuthur Junction",
-        "features": "Restrooms, parking, tea stalls, fresh tender coconut"
-      }
+    restRoomsAndStops: [
+      { name: 'Isha Welcome Point Restrooms', location: 'Adiyogi Entry Plaza', features: 'Large clean washrooms, footwear counters, and safe phone lockers' },
+      { name: 'Sri Krishna Sweets Highway Counter', location: 'Perur Bypass', features: 'Tidy restrooms, filter coffee, and fresh boxes of Mysorepak' },
+      { name: 'Siruvani Road Highway Food Plaza', location: 'Thondamuthur Junction', features: 'Easy parking, clean toilets, tender coconut & evening tea' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Ragi Kali & Vendakkai Mandi",
-        "famousAt": "Rural Thondamuthur Mess",
-        "description": "Nutritious finger millet ball served with spicy sour okra curry."
-      },
-      {
-        "dish": "Organic Millets Dosa & Sukku Coffee",
-        "famousAt": "Peepal Cafe (Isha Campus)",
-        "description": "Crisp foxtail millet crepe served with peanut and mint chutneys and dry ginger tea."
-      },
-      {
-        "dish": "Coimbatore Siruvani Ghee Roast",
-        "famousAt": "Hotel Anandhas / Annapoorna",
-        "description": "Golden crepe roasted in fragrant desi ghee using sweet Siruvani water."
-      }
+    favoriteFoods: [
+      { dish: 'Ragi Kali & Vendakkai Mandi', famousAt: 'Rural Thondamuthur Mess', description: 'Wholesome finger-millet meal paired with tangy countryside okra gravy.' },
+      { dish: 'Millet Dosa & Sukku Coffee', famousAt: 'Peepal Cafe (Isha Campus)', description: 'Light crisp foxtail-millet dosa alongside spiced dry-ginger coffee.' },
+      { dish: 'Siruvani Ghee Roast', famousAt: 'Hotel Anandhas / Annapoorna', description: 'Golden lacy roast made with Coimbatore’s sweet Siruvani water.' },
     ],
-    "cultureAndTips": [
-      "Dress code for Dhyanalinga: Shoulders and knees must be fully covered (dhoti, salwar, or trousers recommended).",
-      "Mobile phones must be deposited in silent lockers before entering the Dhyanalinga inner sanctum.",
-      "The 3D Laser show begins promptly around 7:00 PM on weekends and special occasions; arriving by 6:00 PM secures prime seating.",
-      "ABI CARS drivers wait at the designated parking area and coordinate pickup right after the laser show."
-    ]
+    cultureAndTips: [
+      'Dress modestly for Dhyanalinga — shoulders and knees should be covered.',
+      'Phones go into quiet lockers before entering the inner meditation dome.',
+      'Weekend light shows usually start around 7:00 PM; reach the plaza by 6:00 PM for good sightlines.',
+      'Late-night return cabs are scarce near Poondi — keeping your cab parked on wait makes exiting effortless.',
+    ],
   },
   {
-    "id": "valparai",
-    "name": "Valparai & Sholayar",
-    "title": "Valparai 40 Hairpin Bends & Tea Estate Safari Itinerary",
-    "tagline": "Unspoiled Wildlife & Tea Paradise in Anamalai Hills",
-    "distanceFromCbe": "105 KM",
-    "driveTime": "3.5 Hours",
-    "isHillStation": true,
-    "category": "wildlife",
-    "fixedFareSedan": 3800,
-    "fixedFareSUV": 5200,
-    "aboutCity": "Situated 3,500 feet above sea level in the Anamalai mountain range, Valparai is a pristine hill station surrounded by evergreen rainforests, tea estates, and wildlife sanctuaries. The drive from Pollachi features 40 exhilarating hairpin bends offering panoramic views of Aliyar Dam and sightings of Lion-tailed Macaques and Nilgiri Tahr.",
-    "highlights": [
-      "40 Hairpin Bends Road Trip",
-      "Sholayar Dam Reservoir",
-      "Aliyar Dam & Park",
-      "Lion-Tailed Macaque Sightings"
+    id: 'valparai',
+    name: 'Valparai & Sholayar',
+    title: 'Valparai 40-Bend Forest & Tea Estate Drive',
+    tagline: 'Rainforest switchbacks, dams & wild mountain views',
+    distanceFromCbe: '105 KM',
+    driveTime: '3.5 Hours',
+    isHillStation: true,
+    category: 'wildlife',
+    fixedFareSedan: 3800,
+    fixedFareSUV: 5200,
+    aboutCity:
+      'Sitting quietly at 3,500 feet inside the Anamalai range, Valparai skips heavy tourist noise in favour of endless tea blankets, deep blue dams, and thriving rainforest corridors. The winding climb up 40 switchbacks from Pollachi is half the thrill.',
+    highlights: [
+      '40 Numbered Hairpin Turns',
+      'Sholayar Reservoir Views',
+      'Aliyar Dam Morning Halt',
+      'Lion-Tailed Macaque Belt',
     ],
-    "itinerary": [
-      {
-        "time": "06:00 AM",
-        "title": "Depart from Coimbatore",
-        "description": "Drive past Pollachi coconut groves toward the forest checkpost of Anamalai Tiger Reserve."
-      },
-      {
-        "time": "07:30 AM",
-        "title": "Aliyar Dam & Breakfast",
-        "description": "Stop by Aliyar Dam reservoir for morning photos and breakfast at Tamil Nadu Tourism restaurant."
-      },
-      {
-        "time": "08:30 AM",
-        "title": "Ascend the 40 Hairpin Bends",
-        "description": "Climb through mist-covered tea gardens with scheduled viewpoints at the 9th, 27th, and 34th bends."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Carver Marsh Statue & Loam's Viewpoint",
-        "description": "View the sweeping valley panorama named after the British pioneer who brought tea to Valparai."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Traditional Estate Lunch in Valparai Town",
-        "description": "Enjoy hot Kongu style chicken or vegetarian curry with red rice at local town messes."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Majestic Sholayar Dam",
-        "description": "Visit Asia's second deepest dam reservoir nestled deep inside thick tropical rainforest."
-      },
-      {
-        "time": "04:30 PM",
-        "title": "Nirar Dam & Waterfall Walk",
-        "description": "Walk through dense wooden suspension pathways surrounded by singing cicadas and mist."
-      },
-      {
-        "time": "05:30 PM",
-        "title": "Return Drive with Sunset Over Aliyar",
-        "description": "Golden sunset descent over the ghats back to Pollachi and Coimbatore."
-      }
+    itinerary: [
+      { time: '06:00 AM', title: 'Early Start Past Pollachi', description: 'Roll out of Coimbatore through palm-lined countryside toward the reserve checkpost.' },
+      { time: '07:30 AM', title: 'Aliyar Dam & Morning Tiffin', description: 'Grab quick photos by the calm reservoir and eat breakfast near the gate.' },
+      { time: '08:30 AM', title: 'Climb All 40 Hairpin Bends', description: 'Pause along bends 9, 27, and 34 as mist lifts off the dense green canopy below.' },
+      { time: '11:00 AM', title: 'Carver Marsh & Loam’s View', description: 'Take in sweeping valley views honouring the planter who pioneered Valparai’s tea estates.' },
+      { time: '01:00 PM', title: 'Hearty Estate-Town Lunch', description: 'Enjoy spicy country-style meals with red rice in a warm local mess.' },
+      { time: '02:30 PM', title: 'Sholayar Dam Stop', description: 'See the massive high-altitude reservoir framed by deep rainforest ridges.' },
+      { time: '04:30 PM', title: 'Nirar Dam & Mist Walk', description: 'Pause beside quiet flowing cascades and cool forest air before heading back.' },
+      { time: '05:30 PM', title: 'Sunset Descent Toward Aliyar', description: 'Roll downhill smoothly with warm golden light fading across the reservoir.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Aliyar Dam & Aquarium",
-        "distance": "65 KM from CBE",
-        "description": "Sprawling reservoir gardens with boating and aquarium at the base of the ghats."
-      },
-      {
-        "name": "Loam's Viewpoint (9th Hairpin Bend)",
-        "distance": "78 KM from CBE",
-        "description": "Famous overlook directly framing the blue waters of Aliyar Dam below."
-      },
-      {
-        "name": "Monkey Falls",
-        "distance": "70 KM from CBE",
-        "description": "Natural waterfall cascade cascading off rocky steps by the highway."
-      },
-      {
-        "name": "Koozhangal River View",
-        "distance": "108 KM from CBE",
-        "description": "Shallow crystal river flowing through tea estates, popular for dipping feet."
-      }
+    onTheWaySightseeing: [
+      { name: 'Aliyar Dam & Aquarium', distance: '65 KM from CBE', description: 'Popular lakeside park tucked right below the climbing ghat wall.' },
+      { name: 'Loam’s Viewpoint (9th Hairpin Bend)', distance: '78 KM from CBE', description: 'Crisp balcony view back down toward Aliyar’s bright blue basin.' },
+      { name: 'Monkey Falls', distance: '70 KM from CBE', description: 'Natural hill stream cascade right beside the forest road.' },
+      { name: 'Koozhangal River View', distance: '108 KM from CBE', description: 'Smooth pebble river winding gently between shady tea slopes.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Briar Tea Bungalows",
-        "tier": "Heritage Stay",
-        "area": "Sirukundra Estate",
-        "highlight": "Authentic British planter bungalows in the middle of working tea estates."
-      },
-      {
-        "name": "Stanmore Garden Bungalow",
-        "tier": "Luxury Resort",
-        "area": "Stanmore Estate",
-        "highlight": "Riverfront luxury villa with private chef and guided wildlife treks."
-      },
-      {
-        "name": "Hotel Green Hill",
-        "tier": "Comfort & Budget",
-        "area": "Valparai Town",
-        "highlight": "Clean comfortable rooms, restaurant, and convenient central parking."
-      },
-      {
-        "name": "Coco Lagoon by Great Mount",
-        "tier": "Luxury Resort",
-        "area": "Pollachi Foothills",
-        "highlight": "Eco-luxury resort with swimming pool, ayurveda spa, and boat lake."
-      }
+    niceHotels: [
+      { name: 'Briar Tea Bungalows', tier: 'Heritage Stay', area: 'Sirukundra Estate', highlight: 'Classic planter-era bungalows wrapped in quiet tea rows.' },
+      { name: 'Stanmore Garden Bungalow', tier: 'Luxury Resort', area: 'Stanmore Estate', highlight: 'Wide garden lawns, cool verandah tea, and attentive estate staff.' },
+      { name: 'Hotel Green Hill', tier: 'Comfort & Budget', area: 'Valparai Town', highlight: 'Clean, straightforward stay right inside town with easy parking.' },
+      { name: 'Coco Lagoon by Great Mount', tier: 'Luxury Resort', area: 'Pollachi Foothills', highlight: 'Upscale base surrounded by palms if you prefer staying below the climb.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "TTDC Aliyar Restaurant",
-        "location": "Aliyar Dam Gate",
-        "features": "Public restrooms, parking, canteen, snacks"
-      },
-      {
-        "name": "Valparai Town Central Complex",
-        "location": "Main Bus Terminal",
-        "features": "Basic clean facilities, pharmacy, ATM"
-      },
-      {
-        "name": "Hotel Green Hill Rest Stop",
-        "location": "Valparai Town",
-        "features": "Clean restaurant washrooms, tea counter"
-      }
+    restRoomsAndStops: [
+      { name: 'TTDC Aliyar Restaurant', location: 'Aliyar Dam Gate', features: 'Clean washrooms, simple breakfast, easy parking before the bends' },
+      { name: 'Valparai Town Central Complex', location: 'Main Bus Terminal', features: 'Basic public toilets, tea shops, and local snacks' },
+      { name: 'Hotel Green Hill Rest Stop', location: 'Valparai Town', features: 'Tidy dining stop ideal for families travelling with kids' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Pollachi Country Chicken (Nattu Kozhi) Roast",
-        "famousAt": "Kongu Mess Valparai",
-        "description": "Free-range chicken slow-cooked with freshly ground shallots, pepper, and coconut oil."
-      },
-      {
-        "dish": "Estate Fresh Cardamom & Vanilla Tea",
-        "famousAt": "Woodbriar Estate Outlets",
-        "description": "Directly sourced whole-leaf mountain tea brewed with native hill spices."
-      },
-      {
-        "dish": "Pollachi Elaneer Payasam",
-        "famousAt": "Local Pollachi Highway Stalls",
-        "description": "Heavenly chilled dessert made with sweet tender coconut pulp and milk."
-      }
+    favoriteFoods: [
+      { dish: 'Country Chicken (Nattu Kozhi) Roast', famousAt: 'Kongu Mess Valparai', description: 'Pepper-rich local roast served steaming hot beside rice or parotta.' },
+      { dish: 'Estate Cardamom & Vanilla Tea', famousAt: 'Woodbriar Estate Outlets', description: 'Fragrant fresh-picked leaf blends straight off surrounding slopes.' },
+      { dish: 'Pollachi Elaneer Payasam', famousAt: 'Local Pollachi Highway Stalls', description: 'Chilled tender-coconut dessert that hits the spot on the drive back.' },
     ],
-    "cultureAndTips": [
-      "Valparai is an active wildlife corridor: maintain quietness, avoid feeding monkeys, and stay inside the car during elephant crossings.",
-      "Checkpost at Aliyar closes for uphill traffic after 6:00 PM; planning an early morning departure is mandatory.",
-      "Mobile connectivity is limited to BSNL in interior estate areas; our drivers know every route intimately.",
-      "Always carry rain gear and leeches repellent when stepping into tea estate walking trails."
-    ]
+    cultureAndTips: [
+      'Uphill private entry through Aliyar forest gate closes strictly around 6:00 PM — plan early.',
+      'Never step out beside wild elephants or bison; stay calm inside the cab and wait quietly.',
+      'Keep horns off through wildlife zones and avoid feeding macaques along the road.',
+      'Light drizzle can arrive in any month, so pack a jacket and firm walking shoes.',
+    ],
   },
   {
-    "id": "kodaikanal",
-    "name": "Kodaikanal",
-    "title": "Kodaikanal Hill Station & Lake Tour Itinerary",
-    "tagline": "Princess of Hill Stations in Palani Hills",
-    "distanceFromCbe": "175 KM",
-    "driveTime": "4.5 Hours",
-    "isHillStation": true,
-    "category": "hillstation",
-    "fixedFareSedan": 5900,
-    "fixedFareSUV": 7800,
-    "aboutCity": "Perched 2,133 meters high in the Palani Hills of the Western Ghats, Kodaikanal was established by American Christian missionaries in 1845. Celebrated for its star-shaped man-made lake, Pillar Rocks, rolling pine forests, and misty waterfalls, it offers a cool retreat with average temperatures rarely exceeding 20°C.",
-    "highlights": [
-      "Star-Shaped Kodai Lake",
-      "Pillar Rocks Viewpoint",
-      "Dense Pine Forests",
-      "Coaker's Walk Valley Views"
+    id: 'kodaikanal',
+    name: 'Kodaikanal',
+    title: 'Kodaikanal Lake & Cliffside Day-Trip Guide',
+    tagline: 'Misty pines, star-shaped lake & cool Palani hills',
+    distanceFromCbe: '175 KM',
+    driveTime: '4.5 Hours',
+    isHillStation: true,
+    category: 'hillstation',
+    fixedFareSedan: 5900,
+    fixedFareSUV: 7800,
+    aboutCity:
+      'High up at 2,133 metres in the Palani Hills, Kodaikanal slows everything down with pine canopies, drifting cloud banks, quiet walking paths, and a classic star-shaped lake at its heart. It makes an unforgettable long day or relaxed weekend out of Coimbatore.',
+    highlights: [
+      'Boating on Star-Shaped Lake',
+      'Coaker’s Walk Morning Clouds',
+      'Pillar Rocks & Pine Forest',
+      'Silver Cascade Roadside Halt',
     ],
-    "itinerary": [
-      {
-        "time": "05:30 AM",
-        "title": "Departure from Coimbatore",
-        "description": "Early morning start through Pollachi and Dharapuram or Palani bypass toward the ghat ascent."
-      },
-      {
-        "time": "08:00 AM",
-        "title": "Breakfast Stop in Palani / Batlagundu",
-        "description": "Hearty South Indian breakfast with piping hot filter coffee."
-      },
-      {
-        "time": "10:00 AM",
-        "title": "Silver Cascade Waterfall",
-        "description": "First scenic landmark greeting travelers on the ghat road with 180-foot plunging white water."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Coaker's Walk & Bryant Park",
-        "description": "Walk along the edge of steep mountain slopes with telescopes providing vistas of the plains."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Lunch by Kodaikanal Lake",
-        "description": "Dine at hillside cafes overlooking the iconic lake with warm soups, sizzlers, and thalis."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Pillar Rocks & Guna Caves",
-        "description": "View the three dramatic 400-foot granite boulder pillars protruding out of the mountain cliff."
-      },
-      {
-        "time": "04:00 PM",
-        "title": "Pine Forest & Moir Point",
-        "description": "Stroll among towering Scandinavian pine trees planted in 1906, popular for film shoots."
-      },
-      {
-        "time": "05:30 PM",
-        "title": "Pedal Boating on Kodai Lake",
-        "description": "Gentle evening boating in misty waters followed by chocolate shopping at Tibetan market."
-      }
+    itinerary: [
+      { time: '05:30 AM', title: 'Early Highway Roll-Out', description: 'Leave Coimbatore before sunrise so you reach the ghats with fresh daylight.' },
+      { time: '08:00 AM', title: 'Breakfast Near Palani / Batlagundu', description: 'Recharge over hot pongal, crisp dosa, and filter coffee on the highway.' },
+      { time: '10:00 AM', title: 'Silver Cascade Falls', description: 'Quick roadside pause to feel the spray from the overflowing lake stream.' },
+      { time: '11:00 AM', title: 'Coaker’s Walk & Bryant Park', description: 'Follow the cliff walkway for drifting cloud views, then wander the floral beds.' },
+      { time: '01:00 PM', title: 'Lunch Close to Kodai Lake', description: 'Try cozy hill cafes or warm comforting South Indian meals overlooking the water.' },
+      { time: '02:30 PM', title: 'Pillar Rocks & Guna Caves', description: 'Take in dramatic vertical cliffs framed by swirling mountain mist.' },
+      { time: '04:00 PM', title: 'Pine Forest & Moir Point', description: 'Easy walk beneath tall sloping pines before late-afternoon fog thickens.' },
+      { time: '05:30 PM', title: 'Pedal Boating & Evening Stroll', description: 'Close the day slowly on the lake before checking in or cruising down.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Silver Cascade Falls",
-        "distance": "165 KM from CBE",
-        "description": "Rushing mountain waterfall formed from the outflow of Kodai Lake."
-      },
-      {
-        "name": "Dum Dum Rock Viewpoint",
-        "distance": "150 KM from CBE",
-        "description": "Picturesque rest point overlooking the winding ghat road and Manjalar Dam."
-      },
-      {
-        "name": "Palani Temple Foothills",
-        "distance": "105 KM from CBE",
-        "description": "View of the sacred Murugan hill temple rising dramatically above the plains."
-      }
+    onTheWaySightseeing: [
+      { name: 'Silver Cascade Falls', distance: '165 KM from CBE', description: 'Bright white waterfall tumbling right next to the main climb into Kodai.' },
+      { name: 'Dum Dum Rock Viewpoint', distance: '150 KM from CBE', description: 'High roadside pull-over looking wide across forested valleys below.' },
+      { name: 'Palani Temple Foothills', distance: '105 KM from CBE', description: 'Iconic hilltop shrine rising clearly along the highway halfway there.' },
     ],
-    "niceHotels": [
-      {
-        "name": "The Carlton Kodaikanal",
-        "tier": "Luxury Resort",
-        "area": "Lake Road",
-        "highlight": "The only 5-star hotel situated directly on the banks of Kodai Lake."
-      },
-      {
-        "name": "Tamara Kodai",
-        "tier": "Luxury Resort",
-        "area": "St. Mary's Road",
-        "highlight": "Luxury suites set inside a restored 1840s French heritage monastery."
-      },
-      {
-        "name": "Villa Retreat",
-        "tier": "Heritage Stay",
-        "area": "Coaker's Walk",
-        "highlight": "Boutique heritage cottage directly overlooking the dramatic cliff edge."
-      },
-      {
-        "name": "Sterling Kodaikanal Lake",
-        "tier": "Comfort & Budget",
-        "area": "Gymkhana Road",
-        "highlight": "Spacious family apartments and entertainment activities."
-      }
+    niceHotels: [
+      { name: 'The Carlton Kodaikanal', tier: 'Luxury Resort', area: 'Lake Road', highlight: 'Front-row lake views with classic wooden warmth and lawn walks.' },
+      { name: 'Tamara Kodai', tier: 'Luxury Resort', area: 'St. Mary’s Road', highlight: 'Restored heritage property pairing crisp modern comfort with hill calm.' },
+      { name: 'Villa Retreat', tier: 'Heritage Stay', area: 'Coaker’s Walk', highlight: 'Intimate stone cottages tucked right beside the ridge walkway.' },
+      { name: 'Sterling Kodaikanal Lake', tier: 'Comfort & Budget', area: 'Gymkhana Road', highlight: 'Family-friendly rooms a short drive from the boat jetty.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Highway Grand Palace",
-        "location": "Dharapuram / Palani Highway",
-        "features": "Spacious parking, clean restrooms, veg restaurant"
-      },
-      {
-        "name": "Ghat Foothill Toll Plaza Rest Area",
-        "location": "Base of Kodai Ghats",
-        "features": "Clean washrooms, snacks, puncture repair"
-      },
-      {
-        "name": "Carlton Plaza Tourist Restrooms",
-        "location": "Near Lake Gate",
-        "features": "Convenient central facility"
-      }
+    restRoomsAndStops: [
+      { name: 'Highway Grand Palace', location: 'Dharapuram / Palani Highway', features: 'Spotless toilets, breakfast buffet, shaded family parking' },
+      { name: 'Ghat Foothill Toll Plaza Rest Area', location: 'Base of Kodai Ghats', features: 'Quick washroom stop before the continuous uphill climb' },
+      { name: 'Carlton Plaza Tourist Restrooms', location: 'Near Lake Gate', features: 'Handy central rest area while exploring around the lake' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Warm Butter Spiced Corn & Thukpa",
-        "famousAt": "Tibetan Market Kodaikanal",
-        "description": "Steaming hot Tibetan noodle soup and freshly roasted buttered sweet corn."
-      },
-      {
-        "dish": "Homemade Fruit & Nut Fudge",
-        "famousAt": "Eco Nut & Pastry Corner",
-        "description": "Artisanal chocolate fudge made with pure mountain milk and honey."
-      },
-      {
-        "dish": "Wood-fired Sourdough Pizza",
-        "famousAt": "Cloud Street Cafe",
-        "description": "Freshly baked thin crust pizza with local hill vegetables and melted cheese."
-      }
+    favoriteFoods: [
+      { dish: 'Hot Spiced Corn & Thukpa', famousAt: 'Tibetan Market Kodaikanal', description: 'Steaming noodle bowls and buttered corn made for chilly evenings.' },
+      { dish: 'Homemade Fruit & Nut Fudge', famousAt: 'Eco Nut & Pastry Corner', description: 'Soft dark fudge and jam jars perfect for packing back home.' },
+      { dish: 'Wood-Fired Sourdough Pizza', famousAt: 'Cloud Street Cafe', description: 'Crisp crust pies served warm in a laid-back hillside room.' },
     ],
-    "cultureAndTips": [
-      "Night driving on the Kodaikanal ghats is restricted; plan your descent before dusk for safety.",
-      "Rent a bicycle around the 5 km perimeter of Kodai Lake for an immersive morning tour.",
-      "Carry valid government ID proofs required at forest checkpoints for Guna Caves and Berijam Lake.",
-      "Our drivers know the alternative non-congested bypass roads during tourist peak weekends."
-    ]
+    cultureAndTips: [
+      'Evenings dip chilly quickly — pack woollens or jackets even during March–May.',
+      'Mornings before 11 AM usually offer the clearest valley views before clouds move in.',
+      'Avoid plastic bottles and bags; local checkpoints inspect hill-bound vehicles.',
+      'A 5:30 AM departure gives you maximum unhurried daylight at every viewpoint.',
+    ],
   },
   {
-    "id": "pollachi",
-    "name": "Pollachi & Topslip",
-    "title": "Pollachi & Anamalai Tiger Reserve Itinerary",
-    "tagline": "Coconut Capital of Tamil Nadu & Wildlife Gateway",
-    "distanceFromCbe": "45 KM",
-    "driveTime": "1.0 Hour",
-    "isHillStation": false,
-    "category": "wildlife",
-    "fixedFareSedan": 1700,
-    "fixedFareSUV": 2400,
-    "aboutCity": "Situated at the southern base of the Western Ghats, Pollachi is world-famous for its endless coconut groves, tender coconut markets, jaggery trade, and pleasant climate. It serves as the primary gateway to Topslip, Parambikulam Tiger Reserve, and scenic Kollywood film shooting locations.",
-    "highlights": [
-      "Endless Coconut Plantations",
-      "Topslip Forest Safari",
-      "Parambikulam Tiger Reserve",
-      "Masani Amman Temple"
+    id: 'pollachi',
+    name: 'Pollachi & Topslip',
+    title: 'Pollachi Coconut Lanes & Topslip Safari Trip',
+    tagline: 'Breezy farm roads, tender coconuts & forest reserve',
+    distanceFromCbe: '45 KM',
+    driveTime: '1.0 Hour',
+    isHillStation: false,
+    category: 'wildlife',
+    fixedFareSedan: 1700,
+    fixedFareSUV: 2400,
+    aboutCity:
+      'Barely an hour south of Coimbatore, Pollachi slows the pace with shimmering coconut canopies, quiet village canals, and direct access into the lush Anamalai Tiger Reserve at Topslip. It is an effortless green escape for families and weekend photographers.',
+    highlights: [
+      'Windmill & Coconut Drives',
+      'Topslip Forest Van Safari',
+      'Aliyar Reservoir Sunset',
+      'Historic Anaimalai Shrines',
     ],
-    "itinerary": [
-      {
-        "time": "06:30 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Short pleasant 45 km drive through Kinathukadavu on smooth 4-lane highway."
-      },
-      {
-        "time": "07:30 AM",
-        "title": "Breakfast in Pollachi Town",
-        "description": "Try Pollachi's famous crispy idlis and hot parottas with spicy shallot salna."
-      },
-      {
-        "time": "08:30 AM",
-        "title": "Drive to Topslip Forest Entry",
-        "description": "Pass through bamboo thickets and teak plantations into Anamalai Wildlife Sanctuary."
-      },
-      {
-        "time": "09:30 AM",
-        "title": "Forest Department Van Safari",
-        "description": "2-hour jungle safari spotting spotted deer, Indian gaur (bison), wild boars, and Asian elephants."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Traditional Kongu Lunch",
-        "description": "Savor Pollachi's signature cuisine made with virgin coconut oil and country spices."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Aliyar Dam & Coconut Farm Walk",
-        "description": "Visit a model organic coconut farm to see toddy tapping and coir rope making traditions."
-      },
-      {
-        "time": "04:30 PM",
-        "title": "Masani Amman & Anaimalai Temple",
-        "description": "Visit the revered 17-foot reclining deity temple known for clearing disputes."
-      },
-      {
-        "time": "06:30 PM",
-        "title": "Return Drop at Coimbatore",
-        "description": "Swift 1-hour highway drive back to Coimbatore."
-      }
+    itinerary: [
+      { time: '06:30 AM', title: 'Leave Coimbatore After Dawn', description: 'Enjoy cool breeze and open lanes down the Pollachi highway.' },
+      { time: '07:30 AM', title: 'Quick Breakfast in Pollachi', description: 'Stop for hot dosas and coffee before heading toward Sethumadai.' },
+      { time: '08:30 AM', title: 'Enter Topslip Forest Route', description: 'Roll through dense teak and bamboo lanes toward the reserve reception.' },
+      { time: '09:30 AM', title: 'Guided Reserve Van Safari', description: 'Ride forest trails watching for spotted deer, bison, and wild birds.' },
+      { time: '01:00 PM', title: 'Traditional Banana-Leaf Lunch', description: 'Taste home-style regional curries and fresh buttermilk.' },
+      { time: '02:30 PM', title: 'Aliyar Dam & Farm Stroll', description: 'Pause beside open hills and shady coconut estates.' },
+      { time: '04:30 PM', title: 'Masani Amman Temple Visit', description: 'Call at the revered Anaimalai shrine before dusk falls.' },
+      { time: '06:30 PM', title: 'Smooth Drop Back in Coimbatore', description: 'Return home in time for a relaxed dinner.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Kinathukadavu Windmill Farm",
-        "distance": "25 KM from CBE",
-        "description": "Hundreds of majestic wind energy turbines turning against mountain backdrop."
-      },
-      {
-        "name": "Sethumadai Village Trail",
-        "distance": "60 KM from CBE",
-        "description": "Picture-postcard village famous as a shooting location for over 500 South Indian films."
-      },
-      {
-        "name": "Kozhikamuthi Elephant Camp",
-        "distance": "72 KM from CBE",
-        "description": "Camp where kumki elephants are cared for by indigenous Kadar tribal mahouts."
-      }
+    onTheWaySightseeing: [
+      { name: 'Kinathukadavu Windmill Farm', distance: '25 KM from CBE', description: 'Wide open ridge framed by spinning white turbines against blue sky.' },
+      { name: 'Sethumadai Village Trail', distance: '60 KM from CBE', description: 'Picture-postcard country lane bordered by dense coconut groves.' },
+      { name: 'Kozhikamuthi Elephant Camp', distance: '72 KM from CBE', description: 'Forest camp inside the reserve reachable via scheduled park safari.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Coco Lagoon by Great Mount",
-        "tier": "Luxury Resort",
-        "area": "Meenkarai Road",
-        "highlight": "5-star village resort with private villas and lotus ponds."
-      },
-      {
-        "name": "Banyan Tree Farm Stay",
-        "tier": "Heritage Stay",
-        "area": "Sethumadai",
-        "highlight": "Live in a working organic coconut plantation with home-cooked meals."
-      },
-      {
-        "name": "Hotel Nivetha's Grand",
-        "tier": "Comfort & Budget",
-        "area": "Pollachi Town",
-        "highlight": "Modern clean rooms with multi-cuisine restaurant and easy parking."
-      }
+    niceHotels: [
+      { name: 'Coco Lagoon by Great Mount', tier: 'Luxury Resort', area: 'Meenkarai Road', highlight: 'Poolside farm resort set right inside tranquil palm acreage.' },
+      { name: 'Banyan Tree Farm Stay', tier: 'Heritage Stay', area: 'Sethumadai', highlight: 'Slow rural living with home-cooked meals near the forest edge.' },
+      { name: 'Hotel Nivetha’s Grand', tier: 'Comfort & Budget', area: 'Pollachi Town', highlight: 'Modern clean rooms with easy access to main junctions.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "A2B Kinathukadavu Toll Plaza",
-        "location": "NH 83 Highway",
-        "features": "Spotless restrooms, EV charging, south Indian dining"
-      },
-      {
-        "name": "Topslip Reception Center",
-        "location": "Sethumadai Gate",
-        "features": "Forest department restrooms, drinking water, ticketing"
-      }
+    restRoomsAndStops: [
+      { name: 'A2B Kinathukadavu Toll Plaza', location: 'NH 83 Highway', features: 'Spotless washrooms, safe parking, quick breakfast & coffee' },
+      { name: 'Topslip Reception Center', location: 'Sethumadai Gate', features: 'Visitor lounge, restrooms, and forest safari ticket counter' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Pollachi Fresh Tender Coconut (Sevvazhai & Chowghat)",
-        "famousAt": "Highway Roadside Stalls",
-        "description": "World-renowned sweet natural coconut water with thick jelly meat."
-      },
-      {
-        "dish": "Kongu Kattu Soru (Variety Rice in Banana Leaf)",
-        "famousAt": "Native Pollachi Farm Stays",
-        "description": "Fragrant lemon, tomato, and curd rice tied in flame-wilted banana leaf."
-      },
-      {
-        "dish": "Pollachi Pallipalayam Mutton / Mushroom",
-        "famousAt": "Classic Pollachi Mess",
-        "description": "Cooked without masala powder using only dry red chilies, garlic, and coconut pieces."
-      }
+    favoriteFoods: [
+      { dish: 'Fresh Tender Coconut', famousAt: 'Highway Roadside Stalls', description: 'Sweet, chilled local harvests poured right on the farm edge.' },
+      { dish: 'Kattu Soru Variety Rice', famousAt: 'Native Pollachi Farm Stays', description: 'Aromatic mixed rice parcels wrapped warm in green banana leaves.' },
+      { dish: 'Pallipalayam Mutton / Mushroom', famousAt: 'Classic Pollachi Mess', description: 'Dry-roasted shallots, red chillies, and sliced coconut cooked crisp.' },
     ],
-    "cultureAndTips": [
-      "Topslip safaris operate on first-come-first-serve; arriving at the Sethumadai checkpost before 8:30 AM is ideal.",
-      "Pollachi has India's largest market for jaggery and tender coconuts; Tuesday is the weekly cattle and coconut bazaar.",
-      "Respect tribal traditions and wildlife regulations: plastic littering is strictly fined by forest guards."
-    ]
+    cultureAndTips: [
+      'Pre-check Topslip safari slot timings on weekends — morning rides fill fast.',
+      'Dress in muted greens or earth tones and keep voices low inside forest lanes.',
+      'Early mornings between October and March bring the best light for farm drives.',
+      'Avoid carrying loud Bluetooth speakers or littering inside wildlife zones.',
+    ],
   },
   {
-    "id": "munnar",
-    "name": "Munnar (Kerala)",
-    "title": "Munnar Tea Hills & Waterfalls Road Trip Guide",
-    "tagline": "Kashmir of South India in God's Own Country",
-    "distanceFromCbe": "160 KM",
-    "driveTime": "4.5 Hours",
-    "isHillStation": true,
-    "category": "hillstation",
-    "fixedFareSedan": 5400,
-    "fixedFareSUV": 7200,
-    "aboutCity": "Situated at the confluence of three mountain streams (Mudhirapuzha, Nallathanni, and Kundaly), Munnar is South India's largest tea-growing hub. Famous for Anamudi Peak (the highest peak in South India at 2,695m), Neelakurinji blooms, and endangered Nilgiri Tahrs in Eravikulam National Park.",
-    "highlights": [
-      "Eravikulam National Park (Nilgiri Tahr)",
-      "Mattupetty Dam & Speed Boating",
-      "Tata Tea Museum",
-      "Echo Point"
+    id: 'munnar',
+    name: 'Munnar (Kerala)',
+    title: 'Munnar Tea Valleys & Marayoor Drive from Coimbatore',
+    tagline: 'Emerald ridges, sandalwood woods & cool Kerala mist',
+    distanceFromCbe: '160 KM',
+    driveTime: '4.5 Hours',
+    isHillStation: true,
+    category: 'hillstation',
+    fixedFareSedan: 5400,
+    fixedFareSUV: 7200,
+    aboutCity:
+      'Where three misty streams meet among rolling carpets of green, Munnar delivers South India’s widest tea-estate horizons. Driving over via Udumalpet and Chinnar turns the interstate highway itself into a scenic highlight.',
+    highlights: [
+      'Chinnar Forest Crossing',
+      'Marayoor Sandalwood Route',
+      'Eravikulam Tahr Hills',
+      'Mattupetty Dam Boat Views',
     ],
-    "itinerary": [
-      {
-        "time": "05:30 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Scenic drive through Pollachi, Udumalpet, and Chinnar Wildlife Sanctuary across the Kerala border."
-      },
-      {
-        "time": "07:30 AM",
-        "title": "Chinnar Wildlife Corridor",
-        "description": "Spot wild elephants, star tortoises, and langurs on the picturesque dry thorn scrub road."
-      },
-      {
-        "time": "09:00 AM",
-        "title": "Marayoor Sandalwood Forest & Jaggery Farm",
-        "description": "See India's only natural sandalwood forest and taste freshly prepared sugarcane jaggery."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Eravikulam National Park",
-        "description": "Ascend by park bus to observe the wild mountain goats (Nilgiri Tahr) grazing near Anamudi Peak."
-      },
-      {
-        "time": "01:30 PM",
-        "title": "Kerala Sadhya / Malabar Fish Curry Lunch",
-        "description": "Feast on authentic Kerala lunch with red matta rice, avial, and spicy karimeen."
-      },
-      {
-        "time": "03:00 PM",
-        "title": "Mattupetty Dam & Echo Point",
-        "description": "Enjoy speed boating on the mountain reservoir and shout across the natural acoustic lake."
-      },
-      {
-        "time": "05:00 PM",
-        "title": "Tea Tasting & Spice Shopping",
-        "description": "Purchase pure Munnar cardamom, cinnamon, clove, and orthodox tea directly from factory stalls."
-      }
+    itinerary: [
+      { time: '05:30 AM', title: 'Early Start Toward Udumalpet', description: 'Cross into Kerala hills before midday warmth builds.' },
+      { time: '07:30 AM', title: 'Chinnar Wildlife Corridor', description: 'Cruise quietly through dry scrub forest watching for deer and giant squirrels.' },
+      { time: '09:00 AM', title: 'Marayoor Forest & Jaggery Halt', description: 'Sample warm hand-rolled sugarcane jaggery beside fragrant sandalwood groves.' },
+      { time: '11:00 AM', title: 'Eravikulam National Park', description: 'Step into sweeping shola grasslands famed for rare Nilgiri Tahr.' },
+      { time: '01:30 PM', title: 'Kerala Sadhya or Malabar Lunch', description: 'Pause in Munnar town for classic banana-leaf meals or coastal curries.' },
+      { time: '03:00 PM', title: 'Mattupetty Dam & Echo Point', description: 'Follow calm lakeside curves framed by pine banks and distant peaks.' },
+      { time: '05:00 PM', title: 'Tea Tasting & Spice Browsing', description: 'Pick up fresh cardamom, black pepper, and high-grown Munnar tea.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Chinnar Wildlife Sanctuary",
-        "distance": "90 KM from CBE",
-        "description": "Dense forest reserve home to the endangered grizzled giant squirrel."
-      },
-      {
-        "name": "Lakkam Waterfalls",
-        "distance": "135 KM from CBE",
-        "description": "Crystal-clear waterfall cascading over smooth black boulders surrounded by vaga trees."
-      },
-      {
-        "name": "Marayoor Dolmens (Muniyaras)",
-        "distance": "110 KM from CBE",
-        "description": "Prehistoric megalithic stone burial chambers dating back over 3,000 years."
-      }
+    onTheWaySightseeing: [
+      { name: 'Chinnar Wildlife Sanctuary', distance: '90 KM from CBE', description: 'Quiet interstate forest stretch with scenic riverbanks.' },
+      { name: 'Lakkam Waterfalls', distance: '135 KM from CBE', description: 'Cool mountain cascade tucked inside dense forest shade.' },
+      { name: 'Marayoor Dolmens (Muniyaras)', distance: '110 KM from CBE', description: 'Prehistoric stone burial chambers perched on open hill boulders.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Fragrant Nature Munnar",
-        "tier": "Luxury Resort",
-        "area": "Pothamedu",
-        "highlight": "5-star hillside luxury with in-room fireplaces and panoramic tea valley views."
-      },
-      {
-        "name": "Windermere Estate",
-        "tier": "Heritage Stay",
-        "area": "Pallivasal",
-        "highlight": "Charming planter estate home with handcrafted teak furniture and coffee walks."
-      },
-      {
-        "name": "Tea County Munnar (KTDC)",
-        "tier": "Comfort & Budget",
-        "area": "Munnar Town",
-        "highlight": "Government-run trusted hotel situated between two hills in central Munnar."
-      }
+    niceHotels: [
+      { name: 'Fragrant Nature Munnar', tier: 'Luxury Resort', area: 'Pothamedu', highlight: 'Balcony fireplaces looking straight across endless rolling tea hills.' },
+      { name: 'Windermere Estate', tier: 'Heritage Stay', area: 'Pallivasal', highlight: 'Peaceful cardamom-plantation hideaway known for warm hospitality.' },
+      { name: 'Tea County Munnar (KTDC)', tier: 'Comfort & Budget', area: 'Munnar Town', highlight: 'Reliable family rooms nestled close to town viewpoints.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Udumalpet Bypass Food Mall",
-        "location": "NH 83",
-        "features": "Spacious restrooms, south & north Indian food, parking"
-      },
-      {
-        "name": "Marayoor Kerala Tourism Rest Point",
-        "location": "Near Forest Station",
-        "features": "Clean washrooms, tea counter, ATM"
-      }
+    restRoomsAndStops: [
+      { name: 'Udumalpet Bypass Food Mall', location: 'NH 83', features: 'Clean washrooms, fuel stop, hot tiffin & snacks before entering Kerala' },
+      { name: 'Marayoor Kerala Tourism Rest Point', location: 'Near Forest Station', features: 'Tidy break point along the forest climb with tea stalls' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Kerala Appam with Vegetable / Chicken Stew",
-        "famousAt": "Saravana Bhavan Munnar",
-        "description": "Soft fermented rice pancakes with coconut milk and whole spice stew."
-      },
-      {
-        "dish": "Malabar Parotta & Beef / Mushroom Roast",
-        "famousAt": "Rapsy Restaurant",
-        "description": "Flaky layered Kerala parotta with rich caramelized onion and pepper gravy."
-      },
-      {
-        "dish": "Pure Marayoor Sharkara (Jaggery)",
-        "famousAt": "Marayoor Village Outlets",
-        "description": "Golden chemical-free natural sugarcane jaggery, famous for distinct sweetness."
-      }
+    favoriteFoods: [
+      { dish: 'Appam & Warm Stew', famousAt: 'Saravana Bhavan Munnar', description: 'Lacy soft rice hoppers paired with creamy coconut-milk stew.' },
+      { dish: 'Malabar Parotta & Roast', famousAt: 'Rapsy Restaurant', description: 'Flaky layered flatbread beside spiced pepper roast.' },
+      { dish: 'Pure Marayoor Sharkara', famousAt: 'Marayoor Village Outlets', description: 'GI-tagged artisanal jaggery crafted in small roadside sheds.' },
     ],
-    "cultureAndTips": [
-      "Kerala State Border Tax: Our outstation quote handles state transport permits seamlessly.",
-      "Eravikulam National Park closes for calving season between February and March; check availability.",
-      "Carry motion sickness tablets if sensitive to ghat curves, though our drivers maintain gentle speeds."
-    ]
+    cultureAndTips: [
+      'Carry valid photo ID and confirm Eravikulam entry timing — the park closes during annual breeding weeks.',
+      'Kerala border entry permits are clarified clearly before dispatch with zero surprises.',
+      'Fog rolls across the tea slopes after sunset, so aim to finish hillside drives early.',
+      'Pack light sweaters and motion-relief tablets for young kids.',
+    ],
   },
   {
-    "id": "palani",
-    "name": "Palani Murugan Temple",
-    "title": "Palani Murugan Hill Temple Pilgrimage Guide",
-    "tagline": "Third Abode of Lord Murugan (Arupadaiveedu)",
-    "distanceFromCbe": "105 KM",
-    "driveTime": "2.5 Hours",
-    "isHillStation": false,
-    "category": "spiritual",
-    "fixedFareSedan": 3500,
-    "fixedFareSUV": 4800,
-    "aboutCity": "Palani is home to the world-renowned Dhandayuthapani Swamy Temple, one of the sacred Six Abodes (Arupadaiveedu) of Lord Murugan. Situated atop the Sivagiri hill, the consecrated deity was crafted from Navapashanam (a divine compound of nine medicinal minerals) by the ancient Siddha Bogar over 3,000 years ago.",
-    "highlights": [
-      "Sivagiri Hill Temple Darshan",
-      "Winch & Rope Car Ascents",
-      "Bogar Samadhi Shrine",
-      "Famous Palani Panchamirtham"
+    id: 'palani',
+    name: 'Palani Murugan Temple',
+    title: 'Palani Hill Temple Pilgrimage Cab Guide',
+    tagline: 'Easy temple-day transfer from Coimbatore',
+    distanceFromCbe: '105 KM',
+    driveTime: '2.5 Hours',
+    isHillStation: false,
+    category: 'spiritual',
+    fixedFareSedan: 3500,
+    fixedFareSUV: 4800,
+    aboutCity:
+      'One of Lord Murugan’s six sacred Arupadaiveedu abodes, Palani’s hilltop Dhandayuthapani Swamy shrine draws families year-round. A direct cab turns the pilgrimage into a calm, unhurried day with easy rope-car and winch access at the foothills.',
+    highlights: [
+      'Rope Car & Winch Ascent',
+      'Hilltop Murugan Darshan',
+      'Bogar Siddhar Shrine',
+      'Official Panchamirtham Counter',
     ],
-    "itinerary": [
-      {
-        "time": "05:30 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Early morning spiritual journey via Pollachi and Dharapuram to avoid afternoon heat."
-      },
-      {
-        "time": "08:00 AM",
-        "title": "Arrival at Palani & Breakfast",
-        "description": "Traditional vegetarian breakfast near the Giri Veethi (temple circumambulation path)."
-      },
-      {
-        "time": "09:00 AM",
-        "title": "Ascend by Rope Car or Winch Train",
-        "description": "Enjoy the scenic aerial ropeway gliding above coconut trees to the hilltop temple."
-      },
-      {
-        "time": "10:00 AM",
-        "title": "Dhandayuthapani Swamy Special Darshan",
-        "description": "Darshan of the idol of Lord Murugan in the ascetic pose with spear (Vel)."
-      },
-      {
-        "time": "11:30 AM",
-        "title": "Visit Bogar Samadhi & Inner Shrines",
-        "description": "Pay homage at the mystical shrine where Siddha Bogar entered eternal meditation."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Temple Prasadam & South Indian Lunch",
-        "description": "Traditional plantain leaf meal at renowned vegetarian pilgrim restaurants."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Palani Devasthanam Panchamirtham Center",
-        "description": "Purchase freshly packed authentic GI-tagged temple panchamirtham."
-      },
-      {
-        "time": "04:00 PM",
-        "title": "Comfortable Return to Coimbatore",
-        "description": "Relaxed journey back with drop at hotel, home, or Coimbatore Junction."
-      }
+    itinerary: [
+      { time: '05:30 AM', title: 'Early Pickup from Home or Hotel', description: 'Smooth morning run down State Highway past Pollachi or Dharapuram.' },
+      { time: '08:00 AM', title: 'Reach Adivaram & Eat Breakfast', description: 'Stop for light vegetarian tiffin before joining the hill queue.' },
+      { time: '09:00 AM', title: 'Winch Train or Rope Car Up', description: 'Ride comfortably up the steep rock face with views across Palani town.' },
+      { time: '10:00 AM', title: 'Dhandayuthapani Swamy Darshan', description: 'Offer prayers inside the iconic hilltop sanctum at a comfortable pace.' },
+      { time: '11:30 AM', title: 'Bogar Samadhi & Outer Prakaram', description: 'Walk quietly around the ancient sage shrine and temple corridors.' },
+      { time: '01:00 PM', title: 'Temple Prasadam & Veg Lunch', description: 'Sit down for a wholesome South Indian meal back at Adivaram.' },
+      { time: '02:30 PM', title: 'Pick Up GI Panchamirtham', description: 'Buy sealed tins directly from official Devasthanam counters.' },
+      { time: '04:00 PM', title: 'Return Ride to Coimbatore', description: 'Relaxed afternoon drop straight to your doorstep.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Kudhiraiyar Dam",
-        "distance": "90 KM from CBE",
-        "description": "Peaceful irrigation reservoir with water views tucked against mountain hills."
-      },
-      {
-        "name": "Periyanayaki Amman Temple",
-        "distance": "102 KM from CBE",
-        "description": "Sprawling Chola-Nayakar architecture temple in downtown Palani."
-      }
+    onTheWaySightseeing: [
+      { name: 'Kudhiraiyar Dam', distance: '90 KM from CBE', description: 'Quiet foothills reservoir backed by green Palani slopes.' },
+      { name: 'Periyanayaki Amman Temple', distance: '102 KM from CBE', description: 'Revered town shrine visited by many devotees alongside the hill temple.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Hotel Ganpat Grand",
-        "tier": "Comfort & Budget",
-        "area": "Adivaram, Palani",
-        "highlight": "Clean pilgrim hotel located walking distance to the winch station."
-      },
-      {
-        "name": "Vels Court",
-        "tier": "Comfort & Budget",
-        "area": "Near Bus Stand",
-        "highlight": "Modern clean rooms, pure veg restaurant, and ample secure parking."
-      }
+    niceHotels: [
+      { name: 'Hotel Ganpat Grand', tier: 'Comfort & Budget', area: 'Adivaram, Palani', highlight: 'Clean AC family rooms within easy reach of the winch entrance.' },
+      { name: 'Vels Court', tier: 'Comfort & Budget', area: 'Near Bus Stand', highlight: 'Straightforward pilgrim lodging with ample parking.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Dharapuram Highway Food Court",
-        "location": "State Highway",
-        "features": "Spacious restrooms, pure veg thalis, parking"
-      },
-      {
-        "name": "Palani Devasthanam Pilgrim Complex",
-        "location": "Adivaram",
-        "features": "Shoe stalls, luggage lockers, shower & wash facilities"
-      }
+    restRoomsAndStops: [
+      { name: 'Dharapuram Highway Food Court', location: 'State Highway', features: 'Clean washrooms, pure-veg dining, and morning filter coffee' },
+      { name: 'Palani Devasthanam Pilgrim Complex', location: 'Adivaram', features: 'Cloakrooms, lockers, and public restrooms close to the hill steps' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Palani Panchamirtham (GI Tagged)",
-        "famousAt": "Devasthanam Official Counters",
-        "description": "Divine mixture of virupachi bananas, jaggery, cow ghee, honey, and cardamom."
-      },
-      {
-        "dish": "Kalkandu Pongal & Vada",
-        "famousAt": "Hotel Nalapakam Palani",
-        "description": "Sweet rock-sugar rice pudding with ghee cashews and savory pepper vada."
-      }
+    favoriteFoods: [
+      { dish: 'GI-Tagged Palani Panchamirtham', famousAt: 'Devasthanam Official Counters', description: 'Traditional temple blend of hill banana, jaggery, ghee, and dates.' },
+      { dish: 'Kalkandu Pongal & Vada', famousAt: 'Hotel Nalapakam Palani', description: 'Sweet rock-sugar rice paired with crisp golden vadas.' },
     ],
-    "cultureAndTips": [
-      "Dress Code: Traditional attire is strictly enforced (Dhoti/Kurta for men; Saree/Salwar for women; no shorts).",
-      "Rope car tickets often have queues; special darshan tickets (₹100/₹250) can be booked in advance.",
-      "Buy Panchamirtham only from the official Devasthanam counters with tamper-evident seal."
-    ]
+    cultureAndTips: [
+      'Traditional attire (veshti, saree, or salwar) makes temple entry smooth for special darshan lines.',
+      'Booking winch or rope-car slots online ahead of festival days cuts down waiting.',
+      'On Thaipusam and Panguni Uthiram, plan a 4:30 AM departure to beat heavy pilgrim crowds.',
+      'Buy Panchamirtham only from official Devasthanam stalls for assured freshness.',
+    ],
   },
   {
-    "id": "siruvani",
-    "name": "Siruvani & Marudhamalai",
-    "title": "Siruvani Waterfalls & Marudhamalai Day Trip",
-    "tagline": "World's Sweetest Water & Sacred Mountain Temple",
-    "distanceFromCbe": "36 KM",
-    "driveTime": "1.0 Hour",
-    "isHillStation": false,
-    "category": "spiritual",
-    "fixedFareSedan": 1200,
-    "fixedFareSUV": 1800,
-    "aboutCity": "Siruvani Waterfalls is famous for feeding Coimbatore with the second sweetest drinking water in the world, renowned for its mineral purity and natural taste. Nearby, Marudhamalai Temple is an ancient 12th-century shrine dedicated to Lord Murugan perched peacefully on the Western Ghats slope.",
-    "highlights": [
-      "Siruvani Mineral Waterfalls",
-      "Marudhamalai Hilltop Temple",
-      "Medicinal Herb Garden",
-      "Dense Reserve Forest"
+    id: 'siruvani',
+    name: 'Siruvani & Marudhamalai',
+    title: 'Siruvani Waterfalls & Marudhamalai Easy Day Out',
+    tagline: 'Sweet forest water & Coimbatore’s hilltop temple',
+    distanceFromCbe: '36 KM',
+    driveTime: '1.0 Hour',
+    isHillStation: false,
+    category: 'spiritual',
+    fixedFareSedan: 1200,
+    fixedFareSUV: 1800,
+    aboutCity:
+      'Blending forest greenery with local devotion, this short loop stays close to Coimbatore while feeling wonderfully refreshing. Start at the breezy Marudhamalai hill shrine, then slip deeper into the green foothills beside Siruvani’s famous sweet-water falls.',
+    highlights: [
+      'Marudhamalai Hill Temple',
+      'Siruvani Forest Drive',
+      'Crystal-Clear Waterfall Walk',
+      'Easy Half-Day Loop',
     ],
-    "itinerary": [
-      {
-        "time": "08:00 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Short scenic drive past agricultural farms and coconut groves."
-      },
-      {
-        "time": "09:00 AM",
-        "title": "Marudhamalai Murugan Temple",
-        "description": "Ascend the peaceful hillock by temple bus or steps to seek blessings at the shrine."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Drive to Siruvani Forest Checkpost",
-        "description": "Scenic drive through dense Western Ghats vegetation toward the dam gates."
-      },
-      {
-        "time": "12:00 PM",
-        "title": "Siruvani Waterfalls Bath & Walk",
-        "description": "Dip in the cool, crystal-clear, sweet mineral mountain waters cascading through the forest."
-      },
-      {
-        "time": "02:00 PM",
-        "title": "Lunch at Thondamuthur Country Mess",
-        "description": "Traditional Kongu country meal with fresh village vegetables and buttermilk."
-      },
-      {
-        "time": "04:00 PM",
-        "title": "Drop back in Coimbatore",
-        "description": "Convenient afternoon return to your hotel or airport."
-      }
+    itinerary: [
+      { time: '08:00 AM', title: 'Morning City Pickup', description: 'Quick drive west toward the green Marudhamalai slope.' },
+      { time: '09:00 AM', title: 'Marudhamalai Murugan Darshan', description: 'Climb the hill road to offer prayers with sweeping city views.' },
+      { time: '11:00 AM', title: 'Cruise to Siruvani Gate', description: 'Head past Thondamuthur plantations toward the Western Ghats checkpost.' },
+      { time: '12:00 PM', title: 'Siruvani Falls Walk & Splash', description: 'Follow the forest path to cool mineral-rich mountain water.' },
+      { time: '02:00 PM', title: 'Simple Country Lunch', description: 'Pause along Thondamuthur road for warm rice meals.' },
+      { time: '04:00 PM', title: 'Drop Back in Coimbatore', description: 'Home with plenty of evening left to spare.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Pambar Falls & Trek Base",
-        "distance": "30 KM from CBE",
-        "description": "Lush greenery and stream views at the base of Siruvani hills."
-      },
-      {
-        "name": "Marudhamalai Botanical Garden",
-        "distance": "12 KM from CBE",
-        "description": "Collection of rare Siddha medicinal plants and herbal flora."
-      }
+    onTheWaySightseeing: [
+      { name: 'Pambar Falls & Trek Base', distance: '30 KM from CBE', description: 'Quiet forest stream pocket bordered by thick green trees.' },
+      { name: 'Marudhamalai Botanical Garden', distance: '12 KM from CBE', description: 'Medicinal herbs and shaded walking paths below the hill steps.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Fairfield by Marriott",
-        "tier": "Comfort & Budget",
-        "area": "Coimbatore Airport",
-        "highlight": "Business comfort with reliable dining and quick airport proximity."
-      },
-      {
-        "name": "The Residency Towers",
-        "tier": "Luxury Resort",
-        "area": "Avinashi Road",
-        "highlight": "Premium 5-star hospitality in central Coimbatore."
-      }
+    niceHotels: [
+      { name: 'Fairfield by Marriott', tier: 'Comfort & Budget', area: 'Coimbatore Airport', highlight: 'Crisp business-friendly rooms close to CJB.' },
+      { name: 'The Residency Towers', tier: 'Luxury Resort', area: 'Avinashi Road', highlight: 'Polished city stay with pool and easy cross-town connectivity.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Thondamuthur Forest Information Center",
-        "location": "Siruvani Road",
-        "features": "Parking, restrooms, forest entry permits"
-      }
+    restRoomsAndStops: [
+      { name: 'Thondamuthur Forest Information Center', location: 'Siruvani Road', features: 'Restrooms, basic parking, and entry ticket desk before the forest lane' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Pure Siruvani Thannir (Sweet Water)",
-        "famousAt": "Throughout Coimbatore",
-        "description": "Legendary drinking water with natural sweetness and digestive minerals."
-      },
-      {
-        "dish": "Rava Kichadi & Ghee Podi Dosa",
-        "famousAt": "Sree Annapoorna Sowbaghya",
-        "description": "Coimbatore's iconic breakfast served with steaming drumstick sambar."
-      }
+    favoriteFoods: [
+      { dish: 'Fresh Siruvani Drinking Water', famousAt: 'Throughout Coimbatore', description: 'Naturally soft, sweet-tasting mountain water loved across the city.' },
+      { dish: 'Rava Kichadi & Ghee Podi Dosa', famousAt: 'Sree Annapoorna Sowbaghya', description: 'Coimbatore breakfast classics poured with thick sambar and chutney.' },
     ],
-    "cultureAndTips": [
-      "Siruvani Forest entry requires permission from the Tamil Nadu Forest Department; check timings (usually open 10 AM to 3 PM).",
-      "Marudhamalai has an electric vehicle service from foothill to temple top for senior citizens."
-    ]
+    cultureAndTips: [
+      'Siruvani forest checkpost closes after heavy rain — check access on the morning of travel.',
+      'Bring a change of clothes and a towel if you plan to step under the waterfall.',
+      'Keep snacks packed carefully away from roadside monkeys near the temple stairs.',
+      'Plastic items are checked at the forest entrance, so carry reusable steel bottles.',
+    ],
   },
   {
-    "id": "mysore",
-    "name": "Mysore Palace & Bandipur",
-    "title": "Coimbatore to Mysore & Bandipur Safari Tour",
-    "tagline": "City of Palaces, Sandalwood & Royal Heritage",
-    "distanceFromCbe": "200 KM",
-    "driveTime": "5.0 Hours",
-    "isHillStation": false,
-    "category": "heritage",
-    "fixedFareSedan": 6300,
-    "fixedFareSUV": 8500,
-    "aboutCity": "Mysuru (Mysore), the cultural capital of Karnataka, is celebrated worldwide for the grand Mysore Palace, Chamundi Hills, fragrant sandalwood, silk sarees, and royal Dussehra celebrations. The road trip from Coimbatore takes you through Sathyamangalam tiger corridor and Bandipur National Park.",
-    "highlights": [
-      "Grand Mysore Palace (Illuminated on Sundays)",
-      "Chamundi Hill Chamundeshwari Temple",
-      "Bandipur Tiger Safari Route",
-      "Brindavan Gardens Musical Fountain"
+    id: 'mysore',
+    name: 'Mysore Palace & Bandipur',
+    title: 'Coimbatore to Mysore & Bandipur Heritage Drive',
+    tagline: 'Royal halls, sandalwood lanes & forest crossing',
+    distanceFromCbe: '200 KM',
+    driveTime: '5.0 Hours',
+    isHillStation: false,
+    category: 'heritage',
+    fixedFareSedan: 6300,
+    fixedFareSUV: 8500,
+    aboutCity:
+      'Crossing through the lush Bandipur corridor into Karnataka, Mysuru greets you with grand palace arches, wide tree-lined boulevards, jasmine markets, and Chamundi Hill overlooking the whole city. Ideal as an overnight getaway or scenic one-way transfer.',
+    highlights: [
+      'Bandipur Forest Drive',
+      'Illuminated Mysore Palace',
+      'Chamundi Hilltop Views',
+      'Brindavan Fountain Evening',
     ],
-    "itinerary": [
-      {
-        "time": "05:00 AM",
-        "title": "Early Departure from Coimbatore",
-        "description": "Cross through Bannari ghats and Sathyamangalam tiger reserve before forest checkpost."
-      },
-      {
-        "time": "07:30 AM",
-        "title": "Breakfast in Chamarajanagar",
-        "description": "Savor Karnataka style fluffy Thatte Idlis with spicy red chutney and benne dosa."
-      },
-      {
-        "time": "09:00 AM",
-        "title": "Bandipur National Park Drive",
-        "description": "Drive through the elephant corridor with chances of spotting wild tuskers, deer, and peacocks."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Chamundi Hills Temple",
-        "description": "Panoramic view of Mysore city from the hill summit and visit to the 1,000-year-old temple."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Mysore Royal Lunch",
-        "description": "Enjoy authentic Mysore cuisine featuring Bisi Bele Bath and Mysore Masala Dosa."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Tour of Mysore Palace (Amba Vilas)",
-        "description": "Marvel at the gold throne, stained glass ceilings, Durbar Hall, and ivory-inlaid doors."
-      },
-      {
-        "time": "05:30 PM",
-        "title": "Brindavan Gardens & Musical Fountain",
-        "description": "Stroll through the terrace gardens adjacent to the Krishnarajasagara Dam."
-      }
+    itinerary: [
+      { time: '05:00 AM', title: 'Early Start via Sathyamangalam', description: 'Leave Coimbatore before rush hour to catch the forest corridor fresh.' },
+      { time: '07:30 AM', title: 'Breakfast Stop in Chamarajanagar', description: 'Enjoy warm idli-vada and Karnataka filter coffee along the highway.' },
+      { time: '09:00 AM', title: 'Bandipur Forest Crossing', description: 'Watch calmly for deer, langurs, and elephants along regulated forest stretches.' },
+      { time: '11:00 AM', title: 'Chamundi Hills Temple', description: 'Take in wide rooftop views of Mysuru after visiting the hilltop goddess.' },
+      { time: '01:00 PM', title: 'Classic Mysore Lunch', description: 'Try soft ragi mudde, bisi bele bath, or crisp local dosas.' },
+      { time: '02:30 PM', title: 'Explore Amba Vilas Palace', description: 'Wander painted durbar halls, stained-glass domes, and royal courtyards.' },
+      { time: '05:30 PM', title: 'Brindavan Gardens Dusk', description: 'Finish amid lit fountains and calm evening breezes.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Bannari Amman Temple",
-        "distance": "70 KM from CBE",
-        "description": "Revered temple at the base of the 27 Sathyamangalam hairpin bends."
-      },
-      {
-        "name": "Nanjangud Srikanteshwara Temple",
-        "distance": "175 KM from CBE",
-        "description": "Ancient temple on the banks of Kapila river known as the Varanasi of the South."
-      }
+    onTheWaySightseeing: [
+      { name: 'Bannari Amman Temple', distance: '70 KM from CBE', description: 'Popular stop right below the curving Dhimbam forest ascent.' },
+      { name: 'Nanjangud Srikanteshwara Temple', distance: '175 KM from CBE', description: 'Grand riverbank Shiva shrine south of Mysuru.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Grand Mercure Mysore",
-        "tier": "Luxury Resort",
-        "area": "Sayyaji Rao Road",
-        "highlight": "5-star contemporary luxury near palace with rooftop restaurant."
-      },
-      {
-        "name": "Lalitha Mahal Palace Hotel",
-        "tier": "Heritage Stay",
-        "area": "Chamundi Foothills",
-        "highlight": "Stately Italian renaissance palace built by the Maharaja of Mysore."
-      }
+    niceHotels: [
+      { name: 'Grand Mercure Mysore', tier: 'Luxury Resort', area: 'Sayyaji Rao Road', highlight: 'Modern comfort a short walk from palace lights and festive streets.' },
+      { name: 'Lalitha Mahal Palace Hotel', tier: 'Heritage Stay', area: 'Chamundi Foothills', highlight: 'Iconic white palace stay framed by sprawling lawns.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Chamarajanagar Highway Food Plaza",
-        "location": "NH 209",
-        "features": "Spacious restrooms, multi-cuisine restaurants, parking"
-      }
+    restRoomsAndStops: [
+      { name: 'Chamarajanagar Highway Food Plaza', location: 'NH 209', features: 'Clean family washrooms, shaded parking, and breakfast counters' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Original Mysore Pak",
-        "famousAt": "Guru Sweet Mart (Since 1935)",
-        "description": "Melt-in-mouth royal sweet made with gram flour, pure ghee, and sugar by descendants of palace cooks."
-      },
-      {
-        "dish": "Mylari Dosa",
-        "famousAt": "Original Vinayaka Mylari (Nazarbad)",
-        "description": "Incredibly soft, butter-drenched cloud-like crepe served with coconut chutney."
-      }
+    favoriteFoods: [
+      { dish: 'Original Mysore Pak', famousAt: 'Guru Sweet Mart (Since 1935)', description: 'Melt-in-the-mouth ghee fudge made fresh in small daily batches.' },
+      { dish: 'Mylari Dosa', famousAt: 'Original Vinayaka Mylari (Nazarbad)', description: 'Pillowy white butter dosa served with cool coconut chutney.' },
     ],
-    "cultureAndTips": [
-      "Interstate Permit: ABI CARS handles all Karnataka border permits and toll clearance seamlessly.",
-      "Mysore Palace is illuminated with 100,000 lights every Sunday and public holidays from 7:00 PM to 7:45 PM."
-    ]
+    cultureAndTips: [
+      'Dhimbam & Bandipur night traffic rules apply — daylight departures make the ride smooth and scenic.',
+      'Sunday and festival evenings light up Mysore Palace in thousands of warm bulbs.',
+      'Keep original ID cards handy for palace entry and state checkpoint checks.',
+      'Interstate Karnataka permits and highway tolls are always confirmed upfront before departure.',
+    ],
   },
   {
-    "id": "yercaud",
-    "name": "Yercaud & Salem",
-    "title": "Yercaud Jewel of Shevaroys Hill Tour",
-    "tagline": "Quiet Coffee & Orange Hill Station in Eastern Ghats",
-    "distanceFromCbe": "165 KM",
-    "driveTime": "3.5 Hours",
-    "isHillStation": true,
-    "category": "hillstation",
-    "fixedFareSedan": 5300,
-    "fixedFareSUV": 7000,
-    "aboutCity": "Situated 1,515 meters above sea level in the Shevaroy Hills near Salem, Yercaud is an idyllic, less-crowded hill station known for its expansive coffee plantations, orange groves, spice gardens, and Emerald Lake.",
-    "highlights": [
-      "Yercaud Emerald Lake",
-      "Lady's Seat & Pagoda Point",
-      "Shevaroy Temple (Highest Point)",
-      "Killiyur Falls"
+    id: 'yercaud',
+    name: 'Yercaud & Salem',
+    title: 'Yercaud Coffee Hills & 20-Bend Quiet Escape',
+    tagline: 'Laid-back coffee slopes in the Shevaroy hills',
+    distanceFromCbe: '165 KM',
+    driveTime: '3.5 Hours',
+    isHillStation: true,
+    category: 'hillstation',
+    fixedFareSedan: 5300,
+    fixedFareSUV: 7000,
+    aboutCity:
+      'Tucked quietly at 1,515 metres above Salem, Yercaud offers coffee-scented air, orange orchards, glassy lake walks, and gentle viewpoints — without the heavy queues of busier hill stations. Great for families seeking an easy slow weekend.',
+    highlights: [
+      '20 Smooth Hairpin Turns',
+      'Pagoda Point & Lady’s Seat',
+      'Calm Emerald Lake Boating',
+      'Estate Coffee Stops',
     ],
-    "itinerary": [
-      {
-        "time": "06:00 AM",
-        "title": "Pickup from Coimbatore",
-        "description": "Smooth 4-lane highway drive through Tiruppur and Erode bypass toward Salem."
-      },
-      {
-        "time": "08:30 AM",
-        "title": "Breakfast in Salem",
-        "description": "Salem's famous crispy roast dosas with spicy tomato chutney."
-      },
-      {
-        "time": "09:30 AM",
-        "title": "Ascend the 20 Hairpin Bends",
-        "description": "Climb the gentle Shevaroy ghat road with panoramic viewpoints over Salem city."
-      },
-      {
-        "time": "11:00 AM",
-        "title": "Pagoda Point & Lady's Seat",
-        "description": "Breathtaking lookouts offering cliffside views of the plains below."
-      },
-      {
-        "time": "01:00 PM",
-        "title": "Lunch at Coffee Estate Cafe",
-        "description": "Hill station meals with freshly harvested organic pepper and cardamom flavors."
-      },
-      {
-        "time": "02:30 PM",
-        "title": "Yercaud Lake Boating & Anna Park",
-        "description": "Paddle boating on the tranquil central lake followed by walk in the Japanese Garden."
-      },
-      {
-        "time": "05:00 PM",
-        "title": "Shevaroy Mountain Temple",
-        "description": "Visit the cave shrine dedicated to Lord Shevaroyan at the highest point (1,620m)."
-      }
+    itinerary: [
+      { time: '06:00 AM', title: 'Roll Out on NH 544', description: 'Easy straight highway cruising toward Salem in soft morning light.' },
+      { time: '08:30 AM', title: 'Breakfast Stop in Salem', description: 'Try crisp dosas or local street favourites before turning uphill.' },
+      { time: '09:30 AM', title: 'Ascend the 20 Hairpin Bends', description: 'Smooth forested climb rising steadily above Salem city below.' },
+      { time: '11:00 AM', title: 'Pagoda Point & Lady’s Seat', description: 'Catch wide views across winding valleys and coffee ridges.' },
+      { time: '01:00 PM', title: 'Lunch Beside the Coffee Slopes', description: 'Slow meal at a breezy hillside garden cafe.' },
+      { time: '02:30 PM', title: 'Yercaud Lake & Anna Park', description: 'Relaxed pedal boating followed by a shaded garden loop.' },
+      { time: '05:00 PM', title: 'Shevaroy Mountain Temple', description: 'Visit the cool ridge-top shrine for calm sunset air.' },
     ],
-    "onTheWaySightseeing": [
-      {
-        "name": "Bhavani Sangameshwarar Temple",
-        "distance": "95 KM from CBE",
-        "description": "Sacred confluence of Bhavani, Cauvery, and the invisible Amutha rivers."
-      },
-      {
-        "name": "Salem Mettur Dam View",
-        "distance": "140 KM from CBE",
-        "description": "One of the oldest and largest dams in South India across the Cauvery River."
-      }
+    onTheWaySightseeing: [
+      { name: 'Bhavani Sangameshwarar Temple', distance: '95 KM from CBE', description: 'Revered river-confluence shrine just off the highway.' },
+      { name: 'Salem Mettur Dam View', distance: '140 KM from CBE', description: 'Expansive reservoir corridor offering an easy scenic detour.' },
     ],
-    "niceHotels": [
-      {
-        "name": "Great Trails Yercaud by GRT Hotels",
-        "tier": "Luxury Resort",
-        "area": "Lady's Seat Road",
-        "highlight": "Luxury hillside skywalk villas with views of Salem city lights."
-      },
-      {
-        "name": "Grand Palace Hotel & Spa",
-        "tier": "Comfort & Budget",
-        "area": "Killiyur Falls Road",
-        "highlight": "Cliff-edge resort overlooking the valley with infinity pool."
-      }
+    niceHotels: [
+      { name: 'Great Trails Yercaud by GRT Hotels', tier: 'Luxury Resort', area: 'Lady’s Seat Road', highlight: 'Wide cliffside decks, pool, and family activities overlooking the plains.' },
+      { name: 'Grand Palace Hotel & Spa', tier: 'Comfort & Budget', area: 'Killiyur Falls Road', highlight: 'Warm valley-facing rooms close to the lake.' },
     ],
-    "restRoomsAndStops": [
-      {
-        "name": "Saravana Bhavan Erode Tollway",
-        "location": "NH 544",
-        "features": "Pristine washrooms, parking, South Indian vegetarian meals"
-      }
+    restRoomsAndStops: [
+      { name: 'Saravana Bhavan Erode Tollway', location: 'NH 544', features: 'Clean washrooms, fuel access, fast veg breakfast, and wide parking' },
     ],
-    "favoriteFoods": [
-      {
-        "dish": "Estate Shade-Grown Arabica Coffee",
-        "famousAt": "MSP Coffee Clinic",
-        "description": "Freshly roasted single-estate filter coffee."
-      },
-      {
-        "dish": "Salem Thattu Vadai Set",
-        "famousAt": "Salem Street Food Kiosks",
-        "description": "Crisp lentil crackers sandwiched with grated beetroot, carrot, and spicy onion chutney."
-      }
+    favoriteFoods: [
+      { dish: 'Shade-Grown Arabica Coffee', famousAt: 'MSP Coffee Clinic', description: 'Aromatic small-batch coffee roasted straight from Shevaroy beans.' },
+      { dish: 'Salem Thattu Vadai Set', famousAt: 'Salem Street Food Kiosks', description: 'Crisp stacked rice crackers packed with tangy chutney and grated veggies.' },
     ],
-    "cultureAndTips": [
-      "Yercaud has peaceful, unhurried traffic compared to other hill stations, making it ideal for relaxed weekend getaways.",
-      "Best time to visit is October to June; carry light woolens for the cool evening breeze."
-    ]
-  }
+    cultureAndTips: [
+      'Take the 20 bends early on weekends to beat afternoon mist and town traffic.',
+      'Bring home freshly roasted Shevaroy coffee beans and natural hill honey.',
+      'Light evening breeze turns cool quickly near Pagoda Point — keep a light shawl handy.',
+      'Yercaud stays relaxed year-round, making it ideal with elders and young children.',
+    ],
+  },
 ];

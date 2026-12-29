@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ConfigProvider } from './context/ConfigContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar, type PageView } from './components/Navbar';
@@ -30,11 +30,115 @@ import { BLOGS_DATA } from './data/blogsData';
 import type { FleetVehicle, PopularRoute } from './data/taxiData';
 import type { VehicleClass } from './utils/fareCalculator';
 
+interface RouteState {
+  page: PageView;
+  destId: string;
+  blogId: string;
+  policyTab: PolicyTab;
+  section?: string;
+}
+
+const DEFAULT_DEST_ID = 'ooty';
+const DEFAULT_BLOG_ID = BLOGS_DATA[0].id;
+const VALID_POLICY_TABS: PolicyTab[] = ['cancellation', 'privacy', 'terms'];
+
+function parseHashRoute(hash: string): RouteState {
+  const clean = hash.replace(/^#\/?/, '').trim();
+  if (!clean) {
+    return {
+      page: 'home',
+      destId: DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+    };
+  }
+  if (['popular-routes', 'fleet', 'destinations', 'reviews', 'faq'].includes(clean)) {
+    return {
+      page: 'home',
+      destId: DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+      section: `#${clean}`,
+    };
+  }
+  const parts = clean.split('/');
+  if (parts[0] === 'destinations' && parts[1]) {
+    const exists = DESTINATIONS_DATA.some((d) => d.id === parts[1]);
+    return {
+      page: exists ? 'destination-detail' : 'all-destinations',
+      destId: exists ? parts[1] : DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+    };
+  }
+  if (parts[0] === 'destinations') {
+    return {
+      page: 'all-destinations',
+      destId: DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+    };
+  }
+  if (parts[0] === 'guides' && parts[1]) {
+    const exists = BLOGS_DATA.some((b) => b.id === parts[1]);
+    return {
+      page: exists ? 'blog-detail' : 'blogs',
+      destId: DEFAULT_DEST_ID,
+      blogId: exists ? parts[1] : DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+    };
+  }
+  if (parts[0] === 'guides') {
+    return {
+      page: 'blogs',
+      destId: DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: 'cancellation',
+    };
+  }
+  if (parts[0] === 'policies') {
+    const tab = VALID_POLICY_TABS.includes(parts[1] as PolicyTab)
+      ? (parts[1] as PolicyTab)
+      : 'cancellation';
+    return {
+      page: 'policies',
+      destId: DEFAULT_DEST_ID,
+      blogId: DEFAULT_BLOG_ID,
+      policyTab: tab,
+    };
+  }
+  return {
+    page: 'home',
+    destId: DEFAULT_DEST_ID,
+    blogId: DEFAULT_BLOG_ID,
+    policyTab: 'cancellation',
+  };
+}
+
+function buildHash(target: PageView, param?: string): string {
+  switch (target) {
+    case 'all-destinations':
+      return '#/destinations';
+    case 'destination-detail':
+      return `#/destinations/${param || DEFAULT_DEST_ID}`;
+    case 'blogs':
+      return '#/guides';
+    case 'blog-detail':
+      return `#/guides/${param || DEFAULT_BLOG_ID}`;
+    case 'policies':
+      return `#/policies/${param || 'cancellation'}`;
+    case 'home':
+    default:
+      return param && param.startsWith('#') ? param : '#';
+  }
+}
+
 function AppContent() {
-  const [page, setPage] = useState<PageView>('home');
-  const [selectedDestId, setSelectedDestId] = useState('ooty');
-  const [selectedBlogId, setSelectedBlogId] = useState(BLOGS_DATA[0].id);
-  const [policyTab, setPolicyTab] = useState<PolicyTab>('cancellation');
+  const initial = parseHashRoute(window.location.hash);
+  const [page, setPage] = useState<PageView>(initial.page);
+  const [selectedDestId, setSelectedDestId] = useState(initial.destId);
+  const [selectedBlogId, setSelectedBlogId] = useState(initial.blogId);
+  const [policyTab, setPolicyTab] = useState<PolicyTab>(initial.policyTab);
 
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill>({});
@@ -42,14 +146,52 @@ function AppContent() {
   const [confirmedBooking, setConfirmedBooking] =
     useState<ConfirmedBookingData | null>(null);
 
+  const scrollTimerRef = useRef<number | null>(null);
+
+  const scrollToSection = (selector: string) => {
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    scrollTimerRef.current = window.setTimeout(() => {
+      const el = document.querySelector(selector);
+      el?.scrollIntoView({ behavior: 'smooth' });
+      scrollTimerRef.current = null;
+    }, 80);
+  };
+
+  useEffect(() => {
+    if (initial.section) {
+      scrollToSection(initial.section);
+    }
+    const onPopState = () => {
+      const next = parseHashRoute(window.location.hash);
+      setPage(next.page);
+      setSelectedDestId(next.destId);
+      setSelectedBlogId(next.blogId);
+      setPolicyTab(next.policyTab);
+      if (next.section) {
+        scrollToSection(next.section);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
   const navigate = (target: PageView, param?: string) => {
+    const nextHash = buildHash(target, param);
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash === '#' ? window.location.pathname : nextHash);
+    }
+
     if (target === 'home') {
       setPage('home');
       if (param && param.startsWith('#')) {
-        setTimeout(() => {
-          const el = document.querySelector(param);
-          el?.scrollIntoView({ behavior: 'smooth' });
-        }, 80);
+        scrollToSection(param);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -68,34 +210,31 @@ function AppContent() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handlePolicyTabChange = (tab: PolicyTab) => {
+    setPolicyTab(tab);
+    window.history.replaceState(null, '', `#/policies/${tab}`);
+  };
+
   const openBooking = (prefill: BookingPrefill = {}) => {
     setBookingPrefill(prefill);
     setBookingOpen(true);
   };
 
   const handleCalculatorQuote = (payload: CalculatorBookingPayload) => {
-    setConfirmedBooking({
+    openBooking({
       from: payload.pickup,
       to: payload.destination,
-      tripTypeLabel:
-        payload.tripMode === 'oneway'
-          ? 'One Way'
-          : payload.tripMode === 'roundtrip'
-          ? 'Round Trip'
-          : `Hourly Rental (${payload.hourlyHours || 4} Hrs)`,
-      vehicle: payload.vehicle,
+      destinationLabel:
+        payload.tripMode === 'hourly' ? undefined : payload.destination,
+      vehicleClass: payload.vehicleClass,
+      tripMode: payload.tripMode,
+      category: payload.category,
+      distanceKm: payload.distanceKm,
+      hourlyHours: payload.hourlyHours,
       date: payload.date,
       time: payload.time,
-      name: 'Valued Traveller',
-      phone: '',
-      email: '',
       estimatedFare: payload.estimatedFare,
-      distanceKm:
-        payload.tripMode === 'roundtrip'
-          ? payload.distanceKm * 2
-          : payload.distanceKm,
     });
-    setConfirmOpen(true);
   };
 
   const handleSelectRoute = (
@@ -106,6 +245,7 @@ function AppContent() {
     openBooking({
       from: route.from,
       to: route.to,
+      destinationLabel: route.destinationLabel,
       vehicleClass,
       tripMode: 'oneway',
       category: route.category,
@@ -234,7 +374,7 @@ function AppContent() {
         {page === 'policies' && (
           <PoliciesPage
             activeTab={policyTab}
-            onTabChange={setPolicyTab}
+            onTabChange={handlePolicyTabChange}
             onBack={() => navigate('home')}
           />
         )}

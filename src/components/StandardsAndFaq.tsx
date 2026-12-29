@@ -38,9 +38,9 @@ export const StandardsAndFaq: React.FC<StandardsAndFaqProps> = ({
     <>
       <section
         id="reviews"
-        className="py-16 sm:py-22 bg-white border-y border-sky-200/70"
+        className="py-12 sm:py-22 bg-white border-y border-sky-200/70"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
             <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
               {t.standards.why} {config.brandName} {config.brandHighlight}
@@ -181,7 +181,7 @@ export const StandardsAndFaq: React.FC<StandardsAndFaqProps> = ({
       </section>
 
       {/* Final Direct Contact CTA Band */}
-      <section className="py-16 sm:py-20 ocean-header text-white relative overflow-hidden">
+      <section className="py-14 sm:py-20 ocean-header text-white relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
           <span className="inline-block text-xs font-extrabold uppercase tracking-[0.16em] text-sky-300">
@@ -220,10 +220,10 @@ export const StandardsAndFaq: React.FC<StandardsAndFaqProps> = ({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0369a1] hover:bg-[#0284c7] text-white border border-sky-300/50 font-bold text-sm transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl bg-[#0369a1] hover:bg-[#0284c7] text-white border border-sky-300/50 font-bold text-sm transition-all max-w-full"
             >
-              <Mail className="w-4 h-4 text-sky-200" />
-              <span>{config.email}</span>
+              <Mail className="w-4 h-4 text-sky-200 shrink-0" />
+              <span className="truncate">{config.email}</span>
             </a>
             <button
               onClick={onOpenBooking}
