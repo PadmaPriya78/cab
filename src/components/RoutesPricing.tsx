@@ -66,9 +66,6 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
       exactSedanOneWayOverride: isCustomized
         ? undefined
         : route.exactSedanOverride,
-      exactSuvOneWayOverride: isCustomized
-        ? undefined
-        : route.exactSuvOverride,
     }).roundedTotal;
 
   const tabs: { id: FilterTab; label: string }[] = [
@@ -80,9 +77,9 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
   ];
 
   return (
-    <section id="popular-routes" className="py-12 sm:py-22 bg-[#f0f7fb]">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
+    <section id="popular-routes" className="py-16 sm:py-22 bg-[#f0f7fb]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#0284c7]">
               {t.routes.tag}
@@ -118,13 +115,13 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
         </div>
 
         <div className="ocean-card rounded-[24px] overflow-hidden">
-          <div className="p-3.5 sm:p-5 border-b border-sky-100 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 bg-[#f8fbfe]">
-            <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5 sm:pb-0">
+          <div className="p-4 sm:p-5 border-b border-sky-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#f8fbfe]">
+            <div className="flex flex-wrap gap-1.5">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 whitespace-nowrap ${activeTab === tab.id
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeTab === tab.id
                     ? 'bg-[#0b3c5d] text-white shadow-sm'
                     : 'bg-white text-[#0b3c5d] border border-sky-200 hover:bg-sky-50'
                     }`}
@@ -140,6 +137,31 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                 ₹{config.fareRates.sedanRatePerKm}/km {t.routes.formulaNote}
               </span>
             </div>
+          </div>
+
+          {/* Transparent Charge & Inclusion Strip (complete fare disclosure) */}
+          <div className="px-4 sm:px-6 py-3 bg-[#f0f9ff] border-b border-sky-200/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-[#0b3c5d]">
+            <span className="font-extrabold uppercase tracking-wider text-[#0369a1]">
+              Fare Rules:
+            </span>
+            <span>
+              <strong>Local / Out-of-City Base:</strong> ₹{config.fareRates.localBaseFare}
+            </span>
+            <span>
+              <strong>Outstation Base:</strong> ₹{config.fareRates.outstationBaseFare}
+            </span>
+            <span>
+              <strong>Hill / Ghat Charge:</strong> ₹{config.fareRates.hillStationCharge} (incl. on hill routes)
+            </span>
+            <span>
+              <strong>Rounding:</strong> Up to nearest ₹{config.fareRates.roundUpTo}
+            </span>
+            <span>
+              <strong>Tolls &amp; State Permits:</strong> Kerala / Karnataka confirmed before dispatch
+            </span>
+            <span>
+              <strong>Late Cancel:</strong> ₹300 after driver dispatch (free 3+ hrs prior)
+            </span>
           </div>
 
           {activeTab === 'hourly' ? (
@@ -163,14 +185,14 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                   >
                     {pkg.popular && (
                       <span className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        {t.routes.mostBooked}
+                        Most Booked
                       </span>
                     )}
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b2540]">
                           <Clock className="w-4 h-4 text-[#0284c7]" />
-                          {pkg.hours} {t.routes.hours}
+                          {pkg.hours} Hours
                         </span>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0369a1]">
                           {pkg.hours * config.fareRates.hourlyFreeKmPerHour} KM
@@ -202,45 +224,46 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
             </div>
           ) : (
             <>
-              {/* Mobile cards */}
-              <div className="divide-y divide-sky-100 sm:hidden">
+              {/* Mobile & Tablet cards (prevents any table column from cutting off) */}
+              <div className="divide-y divide-sky-100 lg:hidden">
                 {visibleRoutes.map((route) => {
                   const fare = computeRouteFare(route);
                   return (
-                    <div key={route.id} className="p-4 space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="text-sm font-bold text-[#0b2540]">
-                            {route.from} →{' '}
-                            <span className="text-[#0284c7]">{route.to}</span>
+                    <div key={route.id} className="p-4 sm:p-5 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-sm sm:text-base font-bold text-[#0b2540] leading-snug">
+                            {route.from}{' '}
+                            <span className="text-[#0284c7]">→ {route.to}</span>
                           </div>
-                          <div className="text-xs text-slate-500 font-mono mt-0.5">
+                          <div className="text-xs text-slate-600 font-mono mt-1">
                             {route.distanceKm} KM · {route.duration}
                           </div>
                         </div>
                         {route.category === 'hillstation' && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-[#0369a1] shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-[#0369a1] shrink-0">
                             <Mountain className="w-3 h-3" />
                             Hill
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center justify-between pt-1">
-                        <div>
-                          <div className="text-[11px] text-slate-500">
-                            {route.fareType}
-                          </div>
+                      <div className="flex items-center justify-between gap-3 pt-1">
+                        <div className="min-w-0">
                           <div className="text-xl font-extrabold font-mono text-[#0b3c5d] tabular-nums">
                             {formatINR(fare)}
+                          </div>
+                          <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                            {route.fareType}
                           </div>
                         </div>
                         <button
                           onClick={() =>
                             onSelectRoute(route, vehicleClass, fare)
                           }
-                          className="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-extrabold uppercase tracking-wider"
+                          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0b3c5d] hover:bg-[#0284c7] text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
                         >
-                          {t.routes.book}
+                          <span>{t.routes.book}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
@@ -248,18 +271,18 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                 })}
               </div>
 
-              {/* Desktop table */}
-              <div className="hidden sm:block overflow-x-auto">
+              {/* Desktop table: Action placed before Inclusions; zero column clipping */}
+              <div className="hidden lg:block">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-sky-100 text-[11px] font-extrabold uppercase tracking-wider text-[#0369a1] bg-white">
-                      <th className="py-4 px-6">{t.routes.colRoute}</th>
-                      <th className="py-4 px-4">{t.routes.colDistance}</th>
-                      <th className="py-4 px-4">
+                      <th className="py-4 px-5">{t.routes.colRoute}</th>
+                      <th className="py-4 px-4 whitespace-nowrap">{t.routes.colDistance}</th>
+                      <th className="py-4 px-4 whitespace-nowrap">
                         {t.routes.colFare} ({vehicleClass === 'sedan' ? t.hero.sedan : t.hero.suv})
                       </th>
-                      <th className="py-4 px-4">{t.routes.colInclusions}</th>
-                      <th className="py-4 px-6 text-right">{t.routes.colAction}</th>
+                      <th className="py-4 px-4 whitespace-nowrap text-center">{t.routes.colAction}</th>
+                      <th className="py-4 px-5">{t.routes.colInclusions}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-sky-100/80 text-sm">
@@ -270,7 +293,7 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                           key={route.id}
                           className="hover:bg-[#f0f9ff] transition-colors group"
                         >
-                          <td className="py-4 px-6">
+                          <td className="py-4 px-5">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200/70 text-[#0284c7] flex items-center justify-center shrink-0">
                                 <MapPin className="w-4 h-4" />
@@ -300,17 +323,12 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                             </span>{' '}
                             · {route.duration}
                           </td>
-                          <td className="py-4 px-4">
+                          <td className="py-4 px-4 whitespace-nowrap">
                             <span className="font-mono text-lg font-extrabold text-[#0b3c5d] tabular-nums">
                               {formatINR(fare)}
                             </span>
                           </td>
-                          <td className="py-4 px-4">
-                            <span className="inline-block px-2.5 py-1 rounded-lg bg-[#f0f7fb] border border-sky-200/60 text-slate-700 text-xs font-medium">
-                              {route.fareType}
-                            </span>
-                          </td>
-                          <td className="py-4 px-6 text-right">
+                          <td className="py-4 px-4 whitespace-nowrap text-center">
                             <button
                               onClick={() =>
                                 onSelectRoute(route, vehicleClass, fare)
@@ -320,6 +338,11 @@ export const RoutesPricing: React.FC<RoutesPricingProps> = ({
                               <span>{t.routes.book}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
+                          </td>
+                          <td className="py-4 px-5">
+                            <span className="inline-block px-2.5 py-1 rounded-lg bg-[#f0f7fb] border border-sky-200/60 text-slate-700 text-xs font-medium leading-snug">
+                              {route.fareType}
+                            </span>
                           </td>
                         </tr>
                       );

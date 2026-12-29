@@ -1,10 +1,12 @@
-import React from 'react';
-import { Phone } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Phone, X } from 'lucide-react';
 import { useSiteConfig } from '../context/ConfigContext';
 import { useLanguage } from '../context/LanguageContext';
+import type { PageView } from './Navbar';
 
 interface FloatingContactBarProps {
-  onOpenBooking: () => void;
+  currentPage: PageView;
+  onOpenBooking?: () => void;
 }
 
 /** Recognizable WhatsApp logo SVG */
@@ -39,132 +41,176 @@ const GmailLogo: React.FC<{ className?: string }> = ({
   </svg>
 );
 
+/**
+ * Compact expandable Quick Contact popup:
+ * - Hidden on the first page (Home hero), because the hero already has Call, WhatsApp & Email.
+ * - Shown as a small unobtrusive button on scrolled sections & all other pages.
+ * - Clicking it expands cleanly into Phone Call, WhatsApp, and Gmail.
+ */
 export const FloatingContactBar: React.FC<FloatingContactBarProps> = ({
-  onOpenBooking,
+  currentPage,
 }) => {
   const { config, phoneDisplay, telHref, whatsAppHref, mailtoHref } =
     useSiteConfig();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Track scroll position so the popup stays hidden on the first hero screen
+  useEffect(() => {
+    const onScroll = () => {
+      setPastHero(window.scrollY > window.innerHeight * 0.72);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Collapse popup automatically whenever page changes
+  useEffect(() => {
+    setIsOpen(false);
+  }, [currentPage]);
+
+  // Collapse popup when clicking outside
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  const shouldShow = currentPage !== 'home' || pastHero;
+  if (!shouldShow) return null;
 
   const emailLink = mailtoHref(
     `Cab Inquiry — ${config.brandName} ${config.brandHighlight}`,
     `Hello ${config.brandName} ${config.brandHighlight},\n\nI would like to book a cab.\n\nPickup:\nDestination:\nDate & Time:\n`
   );
 
+  const buttonLabel = lang === 'ta' ? 'தொடர்பு' : 'Contact';
+
   return (
-    <>
-      {/* Mobile sticky bottom action bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 sm:hidden bg-white/95 backdrop-blur-xl border-t border-sky-200 px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(6,38,61,0.14)]">
-        <div className="grid grid-cols-4 gap-1.5">
+    <div
+      ref={containerRef}
+      className="fixed bottom-5 right-4 sm:right-5 z-40 flex flex-col items-end gap-2.5"
+    >
+      {/* Expanded Popup Card */}
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-label={t.quick.header}
+          className="w-[216px] rounded-2xl bg-[#06263d] border border-sky-300/45 shadow-2xl shadow-[#041827]/60 p-2.5 space-y-2 animate-modal-in"
+        >
+          <div className="flex items-center justify-between px-1 pb-1.5 border-b border-sky-300/25">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7dd3fc]">
+              {t.quick.header}
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close contact menu"
+              className="p-1 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Direct Normal Phone Call */}
           <a
             href={telHref}
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#06263d] text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
+            onClick={() => setIsOpen(false)}
+            aria-label={`Call ${phoneDisplay}`}
+            className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] shadow-sm transition-all active:scale-[0.98]"
           >
-            <Phone className="w-4 h-4" />
-            <span className="truncate max-w-full px-1">{t.quick.callShort}</span>
+            <span className="w-9 h-9 rounded-lg bg-[#0284c7] text-white flex items-center justify-center shrink-0">
+              <Phone className="w-4 h-4" />
+            </span>
+            <span className="leading-tight text-left whitespace-nowrap">
+              <span className="block text-[12px] font-extrabold text-[#06263d]">
+                {t.quick.callNow}
+              </span>
+              <span className="block text-[11px] font-bold text-[#0369a1] tabular-nums">
+                {phoneDisplay}
+              </span>
+            </span>
           </a>
+
+          {/* WhatsApp */}
           <a
             href={whatsAppHref(
               `Hello ${config.brandName} ${config.brandHighlight}! I would like to book a cab.`
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-emerald-600 text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
+            onClick={() => setIsOpen(false)}
+            aria-label="Chat on WhatsApp"
+            className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-[0.98]"
           >
-            <WhatsAppLogo className="w-4 h-4" />
-            <span className="truncate max-w-full px-1">{t.quick.whatsapp}</span>
+            <span className="w-9 h-9 rounded-lg bg-white text-emerald-600 flex items-center justify-center shrink-0">
+              <WhatsAppLogo className="w-5 h-5" />
+            </span>
+            <span className="leading-tight text-left whitespace-nowrap">
+              <span className="block text-[12px] font-extrabold text-white">
+                {t.quick.whatsapp}
+              </span>
+              <span className="block text-[10px] font-medium text-emerald-100">
+                {t.quick.chat247}
+              </span>
+            </span>
           </a>
+
+          {/* Direct Gmail Compose */}
           <a
             href={emailLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-[#f0f9ff] border border-sky-200 text-[#06263d] font-bold text-[10.5px] active:scale-[0.97] transition-transform"
+            onClick={() => setIsOpen(false)}
+            aria-label="Send email via Gmail"
+            className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] shadow-sm transition-all active:scale-[0.98]"
           >
-            <GmailLogo className="w-4 h-4" />
-            <span className="truncate max-w-full px-1">{t.quick.gmail}</span>
+            <span className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+              <GmailLogo className="w-5 h-5" />
+            </span>
+            <span className="leading-tight text-left whitespace-nowrap">
+              <span className="block text-[12px] font-extrabold text-[#06263d]">
+                {t.quick.gmail}
+              </span>
+              <span className="block text-[10px] font-semibold text-slate-600">
+                {t.quick.sendMail}
+              </span>
+            </span>
           </a>
-          <button
-            onClick={onOpenBooking}
-            className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl bg-[#0284c7] text-white font-bold text-[10.5px] active:scale-[0.97] transition-transform"
-          >
-            <span className="leading-tight">{t.quick.book}</span>
-            <span className="text-sky-100 leading-none">{t.quick.cab}</span>
-          </button>
         </div>
-      </div>
+      )}
 
-      {/* Desktop expanded labeled Quick Contact panel (customer-only actions — NO admin edit button) */}
-      <aside
-        aria-label="Quick Contact Actions"
-        className="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col gap-2 p-2.5 w-[178px] rounded-2xl bg-[#06263d] border border-sky-300/45 shadow-2xl shadow-[#041827]/55"
+      {/* Small unobtrusive floating popup toggle button */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Close quick contact' : 'Open quick contact'}
+        className={`inline-flex items-center gap-2 px-4 py-3 rounded-full font-extrabold text-sm shadow-xl transition-all active:scale-95 border ${
+          isOpen
+            ? 'bg-white text-[#06263d] border-sky-300 shadow-[#06263d]/25'
+            : 'bg-[#06263d] hover:bg-[#0284c7] text-white border-sky-300/45 shadow-[#06263d]/40'
+        }`}
       >
-        <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#7dd3fc] text-center pb-1 border-b border-sky-300/25">
-          {t.quick.header}
-        </div>
-
-        {/* Direct Normal Phone Call */}
-        <a
-          href={telHref}
-          aria-label={`Call ${phoneDisplay}`}
-          className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] shadow-sm transition-all active:scale-[0.98]"
-        >
-          <span className="w-8 h-8 rounded-lg bg-[#0284c7] text-white flex items-center justify-center shrink-0">
-            <Phone className="w-4 h-4" />
-          </span>
-          <span className="leading-tight text-left whitespace-nowrap">
-            <span className="block text-[12px] font-extrabold text-[#06263d]">
-              {t.quick.callNow}
-            </span>
-            <span className="block text-[11px] font-bold text-[#0369a1] tabular-nums">
-              {phoneDisplay}
-            </span>
-          </span>
-        </a>
-
-        {/* WhatsApp */}
-        <a
-          href={whatsAppHref(
-            `Hello ${config.brandName} ${config.brandHighlight}! I would like to book a cab.`
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-[0.98]"
-        >
-          <span className="w-8 h-8 rounded-lg bg-white text-emerald-600 flex items-center justify-center shrink-0">
-            <WhatsAppLogo className="w-5 h-5" />
-          </span>
-          <span className="leading-tight text-left whitespace-nowrap">
-            <span className="block text-[12px] font-extrabold text-white">
-              {t.quick.whatsapp}
-            </span>
-            <span className="block text-[10px] font-medium text-emerald-100">
-              {t.quick.chat247}
-            </span>
-          </span>
-        </a>
-
-        {/* Gmail */}
-        <a
-          href={emailLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Send email via Gmail"
-          className="flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-[#06263d] shadow-sm transition-all active:scale-[0.98]"
-        >
-          <span className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
-            <GmailLogo className="w-5 h-5" />
-          </span>
-          <span className="leading-tight text-left whitespace-nowrap">
-            <span className="block text-[12px] font-extrabold text-[#06263d]">
-              {t.quick.gmail}
-            </span>
-            <span className="block text-[10px] font-semibold text-slate-600">
-              {t.quick.sendMail}
-            </span>
-          </span>
-        </a>
-      </aside>
-    </>
+        {isOpen ? (
+          <X className="w-4 h-4 text-[#0284c7]" />
+        ) : (
+          <Phone className="w-4 h-4 text-[#7dd3fc]" />
+        )}
+        <span>{isOpen ? (lang === 'ta' ? 'மூடு' : 'Close') : buttonLabel}</span>
+      </button>
+    </div>
   );
 };
