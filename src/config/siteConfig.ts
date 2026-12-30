@@ -60,9 +60,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandHighlight: 'CARS',
   tagline: 'Coimbatore’s Friendly Fixed-Fare Cab & Hill-Station Service',
   cityLabel: 'Coimbatore · Tamil Nadu',
-  phoneDigits: '7904548478',
+  phoneDigits: '9688887303',
   countryCode: '91',
-  email: 'kishore.v1663@gmail.com',
+  email: 'abicabs.tour@gmail.com',
   address: 'Gandhipuram Central Bus Stand Area, Coimbatore, Tamil Nadu - 641012',
   hoursLabel: '24×7 Dispatch & Support',
   adminPin: 'abi2026',
@@ -78,7 +78,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
 };
 
-/** Helper to format a 10-digit number like "79045 48478" */
+/** Helper to format a 10-digit number like "96888 87303" */
 export function formatPhoneDisplay(phoneDigits: string): string {
   const clean = phoneDigits.replace(/\D/g, '');
   if (clean.length === 10) {

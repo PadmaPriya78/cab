@@ -8,7 +8,7 @@ import {
   formatPhoneDisplay,
 } from '../config/siteConfig';
 
-const STORAGE_KEY = 'abi_cars_demo_config_v4';
+const STORAGE_KEY = 'abi_cars_demo_config_v5';
 
 type PersistedSiteConfig = Omit<SiteConfig, 'adminPin'>;
 
